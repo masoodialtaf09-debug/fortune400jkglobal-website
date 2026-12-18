@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORTUNE 400 JK GLOBAL | Celestial Fleet &amp; B2B Exchange</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#040508',
+                        charcoal: '#0B0E17',
+                        slateCard: '#121726',
+                        gold: {
+                            300: '#F7E7B4',
+                            400: '#E6C35C',
+                            500: '#D4AF37',
+                            600: '#9E7E1E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* VIBRANT LIGHT BACKGROUND FOR EVERYTHING EXCEPT THE MAIN FLEET STAGE */
+        body {
+            background-color: #FFFDF5;
+            color: #0F172A;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 8%, rgba(254, 240, 138, 0.72) 0%, transparent 45%),
+                radial-gradient(circle at 90% 18%, rgba(186, 230, 253, 0.72) 0%, transparent 48%),
+                radial-gradient(circle at 50% 62%, rgba(253, 230, 138, 0.58) 0%, transparent 55%),
+                radial-gradient(circle at 85% 92%, rgba(167, 243, 208, 0.62) 0%, transparent 48%);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #B45309 0%, #D97706 48%, #78350F 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .light-glass-panel {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        /* ==============================================================
+           CLEAN HEADER: FORTUNE 400 JK GLOBAL ONLY ABOVE SCREEN
+           ============================================================== */
+        .header-astrolabe-shell {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(254, 250, 235, 0.96) 100%);
+            border-bottom: 1px solid rgba(217, 119, 6, 0.28);
+            box-shadow: 0 10px 30px rgba(180, 130, 20, 0.10);
+        }
+
+        .astrolabe-medallion {
+            position: relative;
+            background: radial-gradient(circle at 50% 0%, #FFFBEB 0%, #FEF3C7 90%);
+            border: 1px solid rgba(217, 119, 6, 0.48);
+            clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
+            box-shadow: inset 0 0 18px rgba(245, 158, 11, 0.20), 0 6px 20px rgba(217, 119, 6, 0.14);
+        }
+
+        @keyframes slow-gyro {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes reverse-gyro {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
+        .gyro-ring-cw { animation: slow-gyro 24s linear infinite; }
+        .gyro-ring-ccw { animation: reverse-gyro 18s linear infinite; }
+
+        .header-wing-pill {
+            clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%);
+        }
+
+        /* ==============================================================
+           ON-SCREEN SINGLE-ITEM TICKERS (SHIFTING ONE AT A TIME EVERY 1s)
+           ============================================================== */
+        @keyframes single-slot-shift {
+            0% {
+                opacity: 0;
+                transform: translateY(10px) scale(0.97);
+            }
+            20% {
+                opacity: 1;
+                transform: translateY(0px) scale(1);
+            }
+            85% {
+                opacity: 1;
+                transform: translateY(0px) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-10px) scale(0.97);
+            }
+        }
+
+        .single-ticker-shift {
+            animation: single-slot-shift 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .onscreen-ticker-pod {
+            background: rgba(9, 14, 30, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(250, 204, 21, 0.45);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 22px rgba(250, 204, 21, 0.14);
+        }
+
+        /* Seamless Marquee for 400 Brands Index Strip Below */
+        @keyframes marquee-left {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .ticker-track-left {
+            display: flex;
+            width: max-content;
+            animation: marquee-left 44s linear infinite;
+        }
+        .ticker-wrapper:hover .ticker-track-left {
+            animation-play-state: paused;
+        }
+
+        /* ==============================================================
+           MAIN SCREEN: CELESTIAL SKY + HIGHWAY FLEET BOARDING STAGE
+           1 PLANE + 4 HELICOPTERS + 5 CARS BOARDING THE 10 BRAND LOGOS
+           ============================================================== */
+        .galaxy-stage {
+            position: relative;
+            background: linear-gradient(180deg,
+                #030613 0%,
+                #08122E 34%,
+                #10214B 62%,
+                #1B243B 72%,
+                #0C101C 74%,
+                #06080F 100%);
+            border-top: 2px solid rgba(212, 175, 55, 0.55);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.55);
+            box-shadow: 0 28px 70px rgba(15, 23, 42, 0.25), inset 0 0 90px rgba(0, 0, 0, 0.85);
+        }
+
+        /* Horizon Skyline Silhouette & Highway Asphalt */
+        .skyline-horizon {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 27%;
+            height: 64px;
+            background: linear-gradient(180deg, transparent 0%, rgba(15, 23, 42, 0.92) 100%);
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .highway-deck {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 27%;
+            background: linear-gradient(180deg, #1E2538 0%, #111624 22%, #090C15 100%);
+            border-top: 2px solid rgba(250, 204, 21, 0.55);
+            box-shadow: inset 0 12px 30px rgba(0, 0, 0, 0.75);
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        @keyframes road-dash-scroll {
+            0% { background-position-x: 0px; }
+            100% { background-position-x: -160px; }
+        }
+
+        .highway-lane-dashes {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 48%;
+            height: 4px;
+            background-image: repeating-linear-gradient(
+                90deg,
+                rgba(253, 224, 71, 0.78) 0px,
+                rgba(253, 224, 71, 0.78) 46px,
+                transparent 46px,
+                transparent 96px
+            );
+            animation: road-dash-scroll 1.6s linear infinite;
+            opacity: 0.75;
+        }
+
+        .highway-guardrail {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 10%;
+            height: 3px;
+            background: linear-gradient(90deg, rgba(56,189,248,0.2), rgba(250,204,21,0.65), rgba(56,189,248,0.2));
+        }
+
+        /* Rotor Spin & Jet Exhaust Animations */
+        @keyframes rotor-spin {
+            0% { transform: scaleX(1); opacity: 0.95; }
+            50% { transform: scaleX(0.18); opacity: 0.45; }
+            100% { transform: scaleX(1); opacity: 0.95; }
+        }
+        .heli-main-rotor {
+            transform-origin: center;
+            animation: rotor-spin 0.14s linear infinite;
+        }
+
+        @keyframes aircraft-hover {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .air-hover-bob {
+            animation: aircraft-hover 2.4s ease-in-out infinite;
+        }
+
+        @keyframes car-suspension {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-2.5px); }
+        }
+        .car-road-bob {
+            animation: car-suspension 0.9s ease-in-out infinite;
+        }
+
+        @keyframes wheel-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .wheel-rim-spin {
+            transform-origin: center;
+            animation: wheel-spin 0.8s linear infinite;
+        }
+
+        /* Vehicle Unit Wrapper */
+        .fleet-unit-wrapper {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            transition: left 1.15s cubic-bezier(0.22, 1, 0.36, 1), top 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 20;
+        }
+        .fleet-unit-wrapper:hover {
+            z-index: 45;
+        }
+
+        /* Logo Boarding Flight Animation */
+        @keyframes logo-board-vehicle {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -135px) scale(1.45) rotate(225deg);
+                filter: brightness(2.8) drop-shadow(0 0 36px #FFFFFF);
+            }
+            55% {
+                opacity: 1;
+                transform: translate(-50%, -18px) scale(1.12) rotate(25deg);
+                filter: brightness(1.8) drop-shadow(0 0 28px var(--star-glow, #FACC15));
+            }
+            80% {
+                transform: translate(-50%, 4px) scale(0.94) rotate(-6deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, 0px) scale(1) rotate(0deg);
+                filter: brightness(1.15) drop-shadow(0 0 18px var(--star-glow, #FACC15));
+            }
+        }
+
+        .boarded-logo-pod {
+            position: absolute;
+            left: 50%;
+            transform: translate(-50%, 0);
+            animation: logo-board-vehicle 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            z-index: 30;
+        }
+
+        /* Glowing Diamond Emblem inside Vehicle */
+        .diamond-logo-bg {
+            position: relative;
+            transform: rotate(45deg);
+            background: linear-gradient(135deg, #FFFFFF 0%, #FEF3C7 48%, #E0F2FE 100%);
+            border: 2px solid #FDE047;
+            box-shadow:
+                0 0 22px var(--star-glow, rgba(250, 204, 21, 0.96)),
+                0 0 42px var(--star-glow-alt, rgba(56, 189, 248, 0.78)),
+                inset 0 0 10px rgba(255, 255, 255, 1);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+        }
+
+        .fleet-unit-wrapper:hover .diamond-logo-bg {
+            transform: rotate(225deg) scale(1.24);
+            box-shadow:
+                0 0 38px rgba(254, 240, 138, 1),
+                0 0 65px rgba(56, 189, 248, 1);
+        }
+
+        .diamond-logo-inner {
+            transform: rotate(-45deg);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .fleet-unit-wrapper:hover .diamond-logo-inner {
+            transform: rotate(-225deg);
+        }
+
+        /* Mid-cycle Fleet Position & Color Exchange Twist */
+        @keyframes fleet-exchange-flare {
+            0% {
+                filter: brightness(1);
+                transform: translate(-50%, -50%) scale(1);
+            }
+            45% {
+                filter: brightness(1.75) drop-shadow(0 0 30px #38BDF8);
+                transform: translate(-50%, -50%) scale(1.09);
+            }
+            100% {
+                filter: brightness(1);
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .fleet-exchange-fx {
+            animation: fleet-exchange-flare 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Blessing Shower Particle Physics */
+        @keyframes blessing-shower-burst {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+            }
+            70% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.25) rotate(var(--brot));
+            }
+        }
+
+        .blessing-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: blessing-shower-burst 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            text-shadow: 0 0 12px rgba(245, 158, 11, 0.9);
+        }
+
+        /* ==============================================================
+           LIGHT VIBRANT HOLOGRAPHIC APEX MEETING ROOM
+           ============================================================== */
+        .hologram-grid-floor-light {
+            background-image: 
+                linear-gradient(to right, rgba(217, 119, 6, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(14, 165, 233, 0.08) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        @keyframes holo-scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(400%); }
+        }
+        .holo-scanner {
+            animation: holo-scanline 4.5s linear infinite;
+        }
+
+        @keyframes voice-eq {
+            0%, 100% { height: 4px; }
+            50% { height: 18px; }
+        }
+        .eq-bar {
+            animation: voice-eq 0.9s ease-in-out infinite;
+        }
+
+        .facet-card-light {
+            position: relative;
+            clip-path: polygon(22px 0%, calc(100% - 22px) 0%, 100% 22px, 100% calc(100% - 22px), calc(100% - 22px) 100%, 22px 100%, 0% calc(100% - 22px), 0% 22px);
+            background: linear-gradient(145deg, #FFFFFF, #FFFBEB);
+        }
+
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #FEF9E7; }
+        ::-webkit-scrollbar-thumb { background: #D97706; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #B45309; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-400 selection:text-slate-950">
+
+    <!-- ========================================================================= -->
+    <!-- ONLY HEADER FORTUNE 400 JK GLOBAL ABOVE SCREEN (NO RIGHT/EXTRA BUTTONS)  -->
+    <!-- ========================================================================= -->
+    <header class="sticky top-0 z-40 header-astrolabe-shell">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex justify-center">
+            <a href="#" onclick="showerBlessings(event)" class="astrolabe-medallion px-8 py-2 flex items-center space-x-3.5 group cursor-pointer">
+                <div class="relative w-10 h-10 flex items-center justify-center shrink-0">
+                    <div class="absolute inset-0 rounded-full border border-dashed border-amber-600 gyro-ring-cw"></div>
+                    <div class="absolute inset-1 rounded-full border border-sky-500 gyro-ring-ccw"></div>
+                    <div class="w-6 h-6 rotate-45 bg-gradient-to-br from-amber-300 via-amber-500 to-amber-700 flex items-center justify-center shadow-md shadow-amber-500/30">
+                        <span class="-rotate-45 text-white font-serif font-black text-xs">F4</span>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-serif text-lg sm:text-xl font-black tracking-widest text-slate-900 leading-none">
+                            FORTUNE<span class="gold-gradient-text">400</span>
+                        </span>
+                        <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-[9px] font-mono font-bold text-amber-900 border border-amber-500/40">JK</span>
+                    </div>
+                    <span class="text-[9px] font-mono font-bold tracking-[0.24em] text-amber-800 uppercase block mt-1">
+                        FORTUNE 400 JK GLOBAL
+                    </span>
+                </div>
+            </a>
+        </div>
+    </header>
+
+    <!-- ========================================================================= -->
+    <!-- MAIN SCREEN: ON-SCREEN SINGLE-ITEM TICKERS (1s SHIFT) + 10-VEHICLE FLEET  -->
+    <!-- ========================================================================= -->
+    <section id="facet-galaxy" class="galaxy-stage h-[660px] sm:h-[740px] w-full overflow-hidden relative">
+        <!-- Twinkling Night Sky Stars -->
+        <div id="deep-space-stars" class="absolute inset-0 pointer-events-none"></div>
+
+        <!-- Subtle Celestial Moon & Aurora Glow -->
+        <div class="absolute top-8 right-12 w-24 h-24 rounded-full bg-amber-200/10 blur-xl pointer-events-none"></div>
+        <div class="absolute top-10 right-14 w-12 h-12 rounded-full bg-gradient-to-br from-amber-100 to-amber-300/60 opacity-75 shadow-[0_0_40px_rgba(253,224,71,0.55)] pointer-events-none"></div>
+
+        <!-- ON-SCREEN SINGLE-ITEM TICKERS (SHIFTING ONE AT A TIME EVERY 1 SECOND) -->
+        <div class="relative z-30 max-w-7xl mx-auto px-3 sm:px-6 pt-3.5 flex flex-col sm:flex-row items-center justify-between gap-2.5 pointer-events-auto">
+            
+            <!-- On-Screen Ticker 1: Single Video Reel Shifting Every 1 Second -->
+            <div class="onscreen-ticker-pod rounded-xl px-3 py-1.5 flex items-center gap-2.5 max-w-full sm:max-w-[49%] w-full sm:w-auto">
+                <span class="px-2 py-0.5 rounded bg-rose-600 text-white text-[9px] font-mono font-bold uppercase tracking-widest shrink-0 flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                    REEL
+                </span>
+                <div id="onscreen-reel-slot" class="flex-1 min-w-0 overflow-hidden">
+                    <!-- Populated with 1 video reel at a time every 1s -->
+                </div>
+            </div>
+
+            <!-- On-Screen Ticker 2: Single Prize / Brand Name Shifting Every 1 Second -->
+            <div class="onscreen-ticker-pod rounded-xl px-3 py-1.5 flex items-center gap-2.5 max-w-full sm:max-w-[49%] w-full sm:w-auto">
+                <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[9px] font-mono font-bold uppercase tracking-widest shrink-0">
+                    PRIZE
+                </span>
+                <div id="onscreen-prize-slot" class="flex-1 min-w-0 overflow-hidden">
+                    <!-- Populated with 1 brand/prize at a time every 1s -->
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Distant City Skyline Silhouette -->
+        <div class="skyline-horizon flex items-end justify-around px-4 opacity-55">
+            <div class="w-10 h-12 bg-slate-950/90 rounded-t-sm"></div>
+            <div class="w-14 h-16 bg-slate-950/90 rounded-t-sm"></div>
+            <div class="w-8 h-9 bg-slate-950/90 rounded-t-sm"></div>
+            <div class="w-16 h-14 bg-slate-950/90 rounded-t-sm"></div>
+            <div class="w-12 h-16 bg-slate-950/90 rounded-t-sm"></div>
+            <div class="w-20 h-11 bg-slate-950/90 rounded-t-sm"></div>
+            <div class="w-10 h-15 bg-slate-950/90 rounded-t-sm"></div>
+            <div class="w-14 h-12 bg-slate-950/90 rounded-t-sm"></div>
+        </div>
+
+        <!-- Multi-Lane Highway Road Deck at Bottom for the 5 Cars -->
+        <div class="highway-deck">
+            <div class="highway-guardrail"></div>
+            <div class="highway-lane-dashes"></div>
+        </div>
+
+        <!-- Dynamic 10-Vehicle Fleet Stage (1 Plane + 4 Helicopters + 5 Cars) -->
+        <div id="galaxy-stars-mount" class="absolute inset-0 z-20">
+            <!-- Populated via JS with 1 Plane, 4 Helicopters & 5 Cars boarded by the 10 active brand logos -->
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- EVERYTHING ELSE AFTER MAIN SCREEN (INCLUDES UPLOAD LOGO & APEX CHAMBER)   -->
+    <!-- ========================================================================= -->
+
+    <!-- SECTION 1: SOVEREIGN COMMAND DECK (BRAND LOGO UPLOAD, APEX CHAMBER, MAIL, VAULT) -->
+    <section id="command-deck" class="py-12 border-b border-amber-300/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            
+            <!-- Mail, Vault, Logo Upload, Apex Chamber & 40-Group Constellation Controls -->
+            <div class="light-glass-panel rounded-3xl p-6 sm:p-8 border border-amber-300/90 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div>
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-[11px] font-mono font-bold text-amber-900 mb-2">
+                        <span>&#10022; 400 BRANDS • 1 PLANE + 4 HELICOPTERS + 5 CARS • 4-SECOND ROTATION</span>
+                    </div>
+                    <h1 class="font-serif text-2xl sm:text-4xl font-extrabold text-slate-900">
+                        400 Brands. <span class="gold-gradient-text">40 Sovereign Convoys.</span>
+                    </h1>
+                    <p id="rotation-status-text" class="text-slate-700 text-xs sm:text-sm font-medium mt-1">
+                        Active Fleet: Group 01 of 40 (#001–#010) • 1 Jet, 4 Choppers &amp; 5 Cars Boarding
+                    </p>
+                </div>
+
+                <!-- Brand Logo Upload, Apex Chamber, Direct Mail, Deals Vault & Constellation Switchers -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="openLogoUploadModal()" class="header-wing-pill inline-flex items-center px-4 py-2.5 text-xs font-mono font-bold bg-gradient-to-r from-amber-500 to-amber-600 text-white hover:brightness-105 transition shadow-md">
+                        <span>&#8679; Upload Brand Logo</span>
+                    </button>
+
+                    <a href="#boardroom" class="header-wing-pill inline-flex items-center px-4 py-2.5 text-xs font-mono font-bold bg-emerald-600 text-white hover:bg-emerald-500 transition shadow-md">
+                        Apex Chamber
+                    </a>
+
+                    <button onclick="openGlobalMailbox()" class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-mono font-bold border-2 border-amber-400 bg-white text-slate-900 hover:bg-amber-50 transition shadow-sm">
+                        <span>&#9993; Direct Brand Mail</span>
+                        <span id="unread-mail-badge" class="ml-2 px-1.5 py-0.2 text-[10px] bg-amber-500 text-white rounded">4</span>
+                    </button>
+
+                    <button onclick="toggleCartDrawer()" class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-slate-900 text-amber-300 hover:bg-slate-800 transition shadow-sm">
+                        <span>Deals Vault</span>
+                        <span id="cart-count" class="ml-2 px-2 py-0.2 text-[10px] bg-amber-400 text-slate-950 rounded-full">0</span>
+                    </button>
+
+                    <input type="text" id="brand-search" onkeyup="jumpToSearchedBrand(this.value)" placeholder="Jump to Star #001–#400..." class="bg-white border border-amber-400 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 w-44 focus:outline-none focus:border-amber-600 shadow-sm">
+
+                    <select id="constellation-group-select" onchange="jumpToConstellationGroup(parseInt(this.value))" class="bg-white border border-amber-500 rounded-xl px-3.5 py-2.5 text-xs text-amber-950 font-bold focus:outline-none shadow-sm">
+                        <!-- Populated with all 40 groups of 10 -->
+                    </select>
+
+                    <button onclick="exchangeStarPositionsAndLight()" class="px-3.5 py-2.5 rounded-xl bg-sky-100 border border-sky-400 text-sky-900 text-xs font-mono font-bold hover:bg-sky-500 hover:text-white transition">
+                        &#10024; Rotate Fleet &amp; Colors
+                    </button>
+                </div>
+            </div>
+
+            <!-- 400 Brands Live Index Strip -->
+            <div class="ticker-wrapper bg-white/95 border border-amber-300/80 rounded-2xl py-2.5 overflow-hidden flex items-center shadow-sm">
+                <div class="px-4 py-1 bg-amber-500 text-white text-[10px] font-mono font-bold uppercase tracking-widest shrink-0 z-10 rounded-r-lg">
+                    400 BRANDS INDEX
+                </div>
+                <div class="overflow-hidden flex-1">
+                    <div id="brand-ticker-track" class="ticker-track-left items-center space-x-6 px-4 text-xs"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: NOVEL HOLOGRAPHIC APEX MEETING ROOM (VIBRANT LIGHT THEME) -->
+    <section id="boardroom" class="py-16 relative border-b border-amber-200/80 overflow-hidden">
+        <div class="absolute inset-0 hologram-grid-floor-light opacity-80 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-4">
+                <div>
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/35 text-[10px] font-mono font-bold text-sky-900 uppercase tracking-widest mb-2">
+                        <span>HOLOGRAPHIC DIPLOMATIC CONCLAVE • ZERO-LATENCY</span>
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-slate-900">
+                        Sovereign Apex <span class="gold-gradient-text">Holo-Meeting Chamber</span>
+                    </h2>
+                    <p class="text-slate-600 text-xs sm:text-sm mt-1">
+                        Interactive 360° holographic negotiation table with real-time sentiment telemetry, biometric deal sealing, and instant suite scheduling.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5 text-[11px] font-mono font-bold">
+                    <div class="px-3 py-1.5 rounded-xl bg-emerald-100 border border-emerald-400/60 text-emerald-900 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                        <span>QUANTUM ENCRYPTION: ON</span>
+                    </div>
+                    <div class="px-3 py-1.5 rounded-xl bg-amber-100 border border-amber-400/60 text-amber-950">
+                        <span>DEAL CONFIDENCE: <strong id="deal-confidence-meter" class="text-amber-700">96.4%</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-7">
+                <!-- Left 8 Cols: Holographic Round-Table Stage & Deal Synthesizer -->
+                <div class="lg:col-span-8 light-glass-panel border border-amber-300/80 rounded-3xl overflow-hidden flex flex-col shadow-xl relative">
+                    <div class="bg-amber-50/95 px-5 py-3.5 border-b border-amber-200 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2.5 h-2.5 rotate-45 bg-amber-500"></div>
+                            <span class="font-serif font-extrabold text-slate-900 text-sm tracking-wider">CHAMBER #JK-APEX-01</span>
+                            <div class="flex items-end space-x-0.5 h-4 px-2">
+                                <span class="w-0.5 bg-emerald-500 eq-bar" style="animation-delay: 0.1s"></span>
+                                <span class="w-0.5 bg-emerald-500 eq-bar" style="animation-delay: 0.3s"></span>
+                                <span class="w-0.5 bg-emerald-500 eq-bar" style="animation-delay: 0.5s"></span>
+                                <span class="w-0.5 bg-emerald-500 eq-bar" style="animation-delay: 0.2s"></span>
+                            </div>
+                        </div>
+
+                        <select id="active-room-brand" onchange="switchMeetingBrand(this.value)" class="bg-white border border-amber-400 rounded-xl px-3.5 py-1.5 text-xs text-amber-950 font-bold focus:outline-none">
+                            <option value="Aurelia Tech Global (#001)">Holo-Seat: #001 Aurelia Tech Global</option>
+                            <option value="Vanguard Heavy Industries (#002)">Holo-Seat: #002 Vanguard Heavy</option>
+                            <option value="KronoLux Horology (#003)">Holo-Seat: #003 KronoLux Luxury</option>
+                            <option value="BioNova MedTech (#004)">Holo-Seat: #004 BioNova MedTech</option>
+                        </select>
+                    </div>
+
+                    <div class="p-6 grid md:grid-cols-12 gap-5 bg-gradient-to-b from-white via-amber-50/40 to-sky-50/50 relative overflow-hidden flex-grow">
+                        <div class="absolute inset-x-0 h-16 bg-gradient-to-b from-transparent via-sky-400/15 to-transparent holo-scanner pointer-events-none"></div>
+
+                        <!-- Left Holo-Pod: Alliance Chair -->
+                        <div class="md:col-span-4 rounded-2xl bg-white border border-amber-300 p-4 flex flex-col justify-between shadow-sm">
+                            <div class="flex justify-between items-center">
+                                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-mono font-bold">CHAIR</span>
+                                <span class="text-[10px] text-emerald-700 font-mono font-bold">HOLO-LOCKED</span>
+                            </div>
+                            <div class="my-4 text-center relative">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-amber-200 to-amber-50 border-2 border-amber-500 mx-auto flex items-center justify-center font-serif font-extrabold text-lg text-amber-900 shadow-md">
+                                    JK
+                                </div>
+                                <div class="mt-2 text-xs font-bold text-slate-900">J.K. Sterling</div>
+                                <div class="text-[10px] font-mono text-slate-500">Global Exchange Chair</div>
+                            </div>
+                            <div class="text-[10px] font-mono font-bold text-center py-1 rounded bg-amber-50 text-amber-900 border border-amber-200">
+                                Authority: Sovereign Tier-1
+                            </div>
+                        </div>
+
+                        <!-- Center Smart Contract Hologram Core -->
+                        <div class="md:col-span-4 rounded-2xl bg-gradient-to-b from-sky-50 to-white border border-sky-300 p-4 flex flex-col justify-between shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-mono uppercase text-sky-900 font-bold">Live Term Matrix</span>
+                                <span class="w-2 h-2 rounded-full bg-sky-500 animate-ping"></span>
+                            </div>
+                            <div class="space-y-2 my-2 text-[11px]">
+                                <div class="p-2 rounded-lg bg-white border border-slate-200 flex justify-between">
+                                    <span class="text-slate-600">Rebate Tier:</span>
+                                    <span class="text-emerald-700 font-mono font-bold">+4.5% LOCKED</span>
+                                </div>
+                                <div class="p-2 rounded-lg bg-white border border-slate-200 flex justify-between">
+                                    <span class="text-slate-600">Escrow Vault:</span>
+                                    <span class="text-slate-900 font-mono font-bold">JK-BONDED</span>
+                                </div>
+                                <div class="p-2 rounded-lg bg-white border border-slate-200 flex justify-between">
+                                    <span class="text-slate-600">Star Bonus:</span>
+                                    <span class="text-amber-700 font-mono font-bold">2.0x PTS</span>
+                                </div>
+                            </div>
+                            <button onclick="sealHolographicContract(event)" class="w-full py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-white text-[11px] font-extrabold uppercase tracking-wider hover:brightness-105 transition shadow-md">
+                                &#9998; Biometric Seal &amp; Bless
+                            </button>
+                        </div>
+
+                        <!-- Right Holo-Pod: Counterparty Principal -->
+                        <div class="md:col-span-4 rounded-2xl bg-white border border-sky-300 p-4 flex flex-col justify-between shadow-sm">
+                            <div class="flex justify-between items-center">
+                                <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-900 text-[10px] font-mono font-bold">PRINCIPAL</span>
+                                <span class="text-[10px] text-sky-700 font-mono font-bold">PRESENT</span>
+                            </div>
+                            <div class="my-4 text-center">
+                                <div class="w-16 h-16 rounded-full bg-sky-100 border-2 border-sky-500 mx-auto flex items-center justify-center font-serif font-extrabold text-lg text-sky-900 shadow-md">
+                                    VP
+                                </div>
+                                <div id="meeting-guest-label" class="mt-2 text-xs font-bold text-slate-900 truncate">Aurelia Tech Global (#001)</div>
+                                <div class="text-[10px] font-mono text-slate-500">Authorized Brand Envoy</div>
+                            </div>
+                            <div class="text-[10px] font-mono font-bold text-center py-1 rounded bg-sky-50 text-sky-900 border border-sky-200">
+                                Status: Ready to Countersign
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50/90 px-5 py-3.5 border-t border-amber-200 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="toggleBtnState(this, 'Holo-Mic: LIVE', 'Holo-Mic: MUTE')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-mono font-bold text-slate-800 hover:border-amber-500 transition">Holo-Mic: MUTE</button>
+                            <button onclick="toggleBtnState(this, '3D Projection: ON', '3D Projection: OFF')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-mono font-bold text-slate-800 hover:border-amber-500 transition">3D Projection: OFF</button>
+                            <button onclick="openGlobalMailbox()" class="px-3 py-1.5 rounded-xl bg-amber-200/70 border border-amber-400 text-xs font-mono font-bold text-amber-950 hover:bg-amber-500 hover:text-white transition">Dispatch Transcript</button>
+                        </div>
+                        <button onclick="showerBlessings(event); showToast('Connected to Sovereign Apex Holo-Chamber live stream.');" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold uppercase tracking-wider transition shadow-md">
+                            Enter Live Holo-Bridge
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right 4 Cols: Private Pod Scheduler & Confirmed Dockets -->
+                <div class="lg:col-span-4 light-glass-panel rounded-3xl p-6 border border-amber-300/80 flex flex-col justify-between shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-serif text-lg font-extrabold text-slate-900">Reserve Private Pod</h3>
+                            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-mono font-bold">400 BRANDS</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">Lock an encrypted bilateral holo-suite with any star brand.</p>
+
+                        <form onsubmit="handleQuickRoomBooking(event)" class="space-y-3.5 mt-4">
+                            <div>
+                                <label class="block text-[10px] font-mono font-bold uppercase text-slate-600 mb-1">Select Star Brand</label>
+                                <select id="room-brand-select" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 font-semibold focus:outline-none focus:border-amber-500">
+                                    <option>#001 — Aurelia Tech Global</option>
+                                    <option>#002 — Vanguard Heavy Industries</option>
+                                    <option>#003 — KronoLux Horology</option>
+                                    <option>#004 — BioNova MedTech</option>
+                                    <option>#005 — Stratos Aerospace</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-[10px] font-mono font-bold uppercase text-slate-600 mb-1">Date</label>
+                                    <input type="date" id="room-date" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-mono font-bold uppercase text-slate-600 mb-1">UTC Slot</label>
+                                    <select id="room-time" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 font-semibold focus:outline-none focus:border-amber-500">
+                                        <option>10:00 UTC</option>
+                                        <option>14:00 UTC</option>
+                                        <option>18:00 UTC</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-white font-bold text-xs uppercase tracking-widest hover:brightness-105 transition shadow-md">
+                                Confirm Holo-Pod Slot
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-amber-200">
+                        <div class="text-[10px] font-mono font-bold uppercase text-amber-800 mb-2">Active Chamber Dockets</div>
+                        <ul id="confirmed-bookings-list" class="space-y-1.5 text-xs text-slate-800 max-h-28 overflow-y-auto">
+                            <li class="p-2 rounded-lg bg-amber-50 border border-amber-200 flex justify-between font-medium">
+                                <span>#001 Aurelia Tech</span>
+                                <span class="text-emerald-700 font-mono font-bold">14:00 UTC</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: PRIZE VAULT & OFFICIAL ANNOUNCEMENTS (VIBRANT LIGHT THEME) -->
+    <section id="prizes" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-7 space-y-6">
+                <div>
+                    <span class="text-xs font-mono font-bold uppercase tracking-[0.25em] text-amber-700">Dealer Rewards</span>
+                    <h2 class="font-serif text-3xl font-extrabold text-slate-900 mt-1">Sovereign Dealer Prize Vault</h2>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <div class="facet-card-light p-6 flex flex-col justify-between border border-amber-400 shadow-lg">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded bg-amber-500 text-white text-[10px] font-mono font-bold">GRAND PRIZE • 250K PTS</span>
+                            <h3 class="font-serif text-xl font-extrabold text-slate-900 mt-3">Executive Luxury Sedan + ₹50K Credit</h3>
+                            <p class="text-xs text-slate-600 mt-2 leading-relaxed">Awarded to top 15 cumulative wholesale dealers across the 400 brand stars.</p>
+                        </div>
+                        <button onclick="showerBlessings(event); showToast('Your dealer ID is registered for the Grand Sovereign Prize Pool.');" class="mt-5 py-2.5 rounded-lg bg-amber-500 text-white text-xs font-bold uppercase tracking-wider hover:bg-amber-600 transition shadow">
+                            Track My Points
+                        </button>
+                    </div>
+                    <div class="facet-card-light p-6 flex flex-col justify-between border border-sky-300 shadow-lg">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded bg-sky-600 text-white text-[10px] font-mono font-bold">GOLD TIER • 120K PTS</span>
+                            <h3 class="font-serif text-xl font-extrabold text-slate-900 mt-3">KronoLux Tourbillon &amp; 3% Cash Rebate</h3>
+                            <p class="text-xs text-slate-600 mt-2 leading-relaxed">Numbered collector timepiece plus annual 3% rebate on settled brand orders.</p>
+                        </div>
+                        <button onclick="showerBlessings(event); showToast('Gold Tier milestone tracker pinned to your executive profile.');" class="mt-5 py-2.5 rounded-lg border-2 border-amber-500 text-amber-900 text-xs font-bold uppercase tracking-wider hover:bg-amber-500 hover:text-white transition">
+                            View Tier Rules
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="announcements" class="lg:col-span-5 space-y-6">
+                <div>
+                    <span class="text-xs font-mono font-bold uppercase tracking-[0.25em] text-amber-700">Verified Bulletins</span>
+                    <h2 class="font-serif text-3xl font-extrabold text-slate-900 mt-1">Official Announcements</h2>
+                </div>
+                <div class="light-glass-panel border border-amber-300/80 rounded-2xl p-5 space-y-4 shadow-lg">
+                    <div class="border-b border-amber-200 pb-3.5">
+                        <div class="flex justify-between text-[10px] font-mono font-bold text-amber-800">
+                            <span>DISPATCH #JK-400-91</span>
+                            <span class="text-emerald-700">LIVE NOW</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-slate-900 mt-1">400 Brand Direct Mailboxes Activated</h4>
+                        <p class="text-xs text-slate-600 mt-1">Dealers can message any brand's regional director directly inside each Brand Star Portal.</p>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[10px] font-mono font-bold text-amber-800">
+                            <span>DISPATCH #JK-400-88</span>
+                            <span class="text-sky-700">VERIFIED</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-slate-900 mt-1">Zero-Tariff Bonded Hub Expansion</h4>
+                        <p class="text-xs text-slate-600 mt-1">All Q4 Exhibition &amp; Shop orders qualify for priority air-cargo dispatch.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Vibrant Light Theme) -->
+    <footer class="bg-amber-50/95 border-t border-amber-300/70 py-10 text-xs text-slate-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="font-serif text-slate-900 font-extrabold tracking-wider">FORTUNE400JKGLOBAL.COM</div>
+            <div>400 Brands &bull; 40 Sovereign Convoys &bull; Direct Mailboxes &bull; Holo-Chamber</div>
+            <div>&copy; 2026 Fortune 400 JK Global</div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- BRAND LOGO UPLOAD MODAL (ALLOWS BRANDS TO UPLOAD CUSTOM LOGOS)        -->
+    <!-- ===================================================================== -->
+    <div id="logo-upload-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeLogoUploadModal()" class="absolute inset-0 bg-slate-900/55 backdrop-blur-md"></div>
+        <div class="relative z-10 w-full max-w-lg bg-white border-2 border-amber-400 rounded-2xl overflow-hidden shadow-2xl">
+            <div class="bg-amber-50 px-6 py-4 border-b border-amber-200 flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] font-mono font-bold uppercase text-amber-800">Fleet Registry</span>
+                    <h3 class="font-serif text-lg font-extrabold text-slate-900">Upload Brand Star Logo</h3>
+                </div>
+                <button onclick="closeLogoUploadModal()" class="w-8 h-8 rounded-lg bg-amber-200/60 hover:bg-amber-300 text-slate-800 flex items-center justify-center text-lg font-bold">&times;</button>
+            </div>
+            <form onsubmit="handleBrandLogoUpload(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-[11px] font-mono font-bold uppercase text-slate-700 mb-1">Select Star Slot (#001–#400)</label>
+                    <select id="upload-brand-select" class="w-full bg-white border border-amber-400 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 font-bold focus:outline-none">
+                        <!-- Populated with all 400 brand slots -->
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-mono font-bold uppercase text-slate-700 mb-1">Brand Name (Optional Update)</label>
+                    <input type="text" id="upload-brand-name" placeholder="Leave blank to keep current brand name..." class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-mono font-bold uppercase text-slate-700 mb-1">Upload Logo Image (PNG, SVG, JPG, WEBP)</label>
+                    <div class="border-2 border-dashed border-amber-400 rounded-xl p-4 bg-amber-50/50 text-center space-y-2">
+                        <input type="file" id="upload-logo-file" accept="image/*" required onchange="previewUploadedLogo(event)" class="w-full text-xs text-slate-700 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500 file:text-white hover:file:bg-amber-600 cursor-pointer">
+                        <div id="upload-logo-preview-wrap" class="hidden pt-2 flex flex-col items-center">
+                            <div class="w-16 h-16 rotate-45 rounded-xl bg-white border-2 border-amber-400 shadow-md flex items-center justify-center overflow-hidden">
+                                <img id="upload-logo-preview" src="" alt="Preview" class="-rotate-45 w-12 h-12 object-contain">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-white font-bold text-xs uppercase tracking-widest hover:brightness-105 transition shadow-md">
+                    Board Glowing Logo onto Fleet
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- INTERACTIVE BRAND STAR PORTAL (SHOP / EXHIBITION / BOOKINGS / MAILBOX) -->
+    <!-- ===================================================================== -->
+    <div id="brand-portal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6">
+        <div onclick="closeBrandPortal()" class="absolute inset-0 bg-slate-900/50 backdrop-blur-md"></div>
+        <div class="relative z-10 w-full max-w-4xl bg-white border-2 border-amber-400 rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+            <div class="bg-amber-50 px-6 py-4 border-b border-amber-200 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <span id="portal-rank" class="px-2.5 py-1 rounded bg-amber-500 text-white font-mono font-extrabold text-xs">#001</span>
+                    <div>
+                        <h3 id="portal-brand-name" class="font-serif text-xl font-extrabold text-slate-900">Brand Name</h3>
+                        <span id="portal-sector" class="text-[11px] font-mono font-bold text-amber-800 uppercase tracking-wider">Sector</span>
+                    </div>
+                </div>
+                <button onclick="closeBrandPortal()" class="w-8 h-8 rounded-lg bg-amber-200/60 hover:bg-amber-300 text-slate-800 flex items-center justify-center text-lg font-bold">&times;</button>
+            </div>
+
+            <div class="bg-amber-50/40 px-6 border-b border-amber-200 flex overflow-x-auto space-x-2 pt-2">
+                <button onclick="switchPortalTab('shop')" id="tab-btn-shop" class="portal-tab-btn px-4 py-2.5 text-xs font-bold uppercase tracking-wider border-b-2 border-amber-600 text-amber-900">
+                    1. Wholesale Shop
+                </button>
+                <button onclick="switchPortalTab('exhibition')" id="tab-btn-exhibition" class="portal-tab-btn px-4 py-2.5 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-slate-500 hover:text-slate-900">
+                    2. Virtual Exhibition
+                </button>
+                <button onclick="switchPortalTab('bookings')" id="tab-btn-bookings" class="portal-tab-btn px-4 py-2.5 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-slate-500 hover:text-slate-900">
+                    3. Bookings &amp; Events
+                </button>
+                <button onclick="switchPortalTab('mailbox')" id="tab-btn-mailbox" class="portal-tab-btn px-4 py-2.5 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-slate-500 hover:text-slate-900 flex items-center gap-1.5">
+                    <span>4. Brand Mailbox</span>
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                </button>
+            </div>
+
+            <div id="portal-body" class="p-6 overflow-y-auto space-y-6 flex-1 bg-white"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIDEO REEL LIGHTBOX MODAL (WITH PASTE YOUTUBE.COM URL & LIVE PLAYBACK) -->
+    <!-- ===================================================================== -->
+    <div id="reel-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeReelModal()" class="absolute inset-0 bg-slate-900/60 backdrop-blur-md"></div>
+        <div class="relative z-10 w-full max-w-2xl bg-white border-2 border-amber-400 rounded-2xl overflow-hidden shadow-2xl">
+            <div class="bg-amber-50 px-5 py-3.5 border-b border-amber-200 flex justify-between items-center">
+                <span id="reel-modal-title" class="font-serif font-extrabold text-slate-900 text-sm">Brand Reel Showcase</span>
+                <button onclick="closeReelModal()" class="text-slate-600 hover:text-slate-950 text-xl font-bold">&times;</button>
+            </div>
+            <div class="p-6 space-y-4">
+                
+                <!-- Paste YouTube.com URL Bar -->
+                <form onsubmit="loadCustomYoutubeReel(event)" class="flex flex-col sm:flex-row gap-2 bg-amber-50/80 p-2.5 rounded-xl border border-amber-300">
+                    <input type="url" id="youtube-url-input" placeholder="Paste youtube.com or youtu.be URL to play..." class="flex-1 bg-white border border-amber-300 rounded-lg px-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-600">
+                    <button type="submit" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-mono font-bold uppercase tracking-wider transition shrink-0 shadow-sm">
+                        &#9654; Play YouTube
+                    </button>
+                </form>
+
+                <!-- Active Video Player Stage -->
+                <div class="relative h-64 sm:h-80 rounded-xl bg-slate-950 border border-amber-300 overflow-hidden shadow-inner">
+                    <iframe id="reel-youtube-iframe" class="w-full h-full" src="" title="Brand Video Reel" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <div>
+                        <h4 id="reel-stage-headline" class="font-serif text-sm font-extrabold text-slate-900">Live Keynote &amp; Product Reel</h4>
+                        <p id="reel-stage-sub" class="text-[11px] text-slate-600">Streaming Executive Showcase from Fortune 400 JK Global Pavilion.</p>
+                    </div>
+                    <button id="reel-jump-btn" class="px-4 py-2 rounded-lg bg-amber-500 text-white text-xs font-bold uppercase tracking-wider hover:bg-amber-600 transition">
+                        Open Brand Star Portal &rarr;
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DEALS CHECKOUT VAULT DRAWER -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCartDrawer()" class="absolute inset-0 bg-slate-900/45 backdrop-blur-sm"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white border-l-2 border-amber-400 p-6 flex flex-col justify-between shadow-2xl">
+            <div>
+                <div class="flex items-center justify-between border-b border-amber-200 pb-4">
+                    <div>
+                        <span class="text-[10px] font-mono font-bold uppercase text-amber-700">Wholesale Allocation</span>
+                        <h3 class="font-serif text-xl font-extrabold text-slate-900">Deals Checkout Vault</h3>
+                    </div>
+                    <button onclick="toggleCartDrawer()" class="text-slate-500 hover:text-slate-900 text-xl font-bold">&times;</button>
+                </div>
+                <div id="cart-items" class="mt-5 space-y-3 max-h-[55vh] overflow-y-auto">
+                    <p class="text-xs text-slate-500 text-center py-10">No wholesale deals locked in yet.</p>
+                </div>
+            </div>
+            <div class="border-t border-amber-200 pt-4 space-y-3">
+                <div class="flex justify-between text-xs">
+                    <span class="text-slate-600 font-semibold">Sovereign Prize Points:</span>
+                    <span id="cart-points" class="text-amber-700 font-mono font-bold">0 PTS</span>
+                </div>
+                <div class="flex justify-between text-base font-extrabold text-slate-900">
+                    <span>Total Allocation:</span>
+                    <span id="cart-total">₹0</span>
+                </div>
+                <button onclick="completeDealCheckout()" class="w-full py-3 rounded-lg bg-amber-500 text-white font-bold text-xs uppercase tracking-widest hover:bg-amber-600 transition shadow-md">
+                    Execute Instant Deal Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-white border-2 border-amber-400 rounded-xl px-4 py-3.5 text-xs text-slate-900 shadow-2xl">
+        <div class="flex items-center space-x-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+            <p id="toast-msg" class="leading-relaxed font-semibold"></p>
+        </div>
+    </div>
+
+    <script>
+        // Core 8 Flagship Profiles + Programmatic Generation of all 400 Brands (40 Groups of 10)
+        const flagshipSeed = [
+            {
+                name: "Aurelia Tech", sector: "Technology", tagline: "QuantumEdge Enterprise AI Nodes",
+                deal: "22% Off 10-Unit Pallet + Free Setup", prizeBonus: "25,000 Sovereign Pts", price: 18500, points: 25000,
+                reelTitle: "QuantumEdge Server Unveil", reelDuration: "01:45", youtubeId: "aqz-KE-bpKQ",
+                exhibitionBooth: "Pavilion A1 • Live Thermal & AI Benchmark Wall",
+                meetingSlot: "Nov 24 • Q4 Hardware Allocation Briefing", eventTitle: "Dec 02 • Global AI Infrastructure Keynote"
+            },
+            {
+                name: "Vanguard Heavy", sector: "Industrial", tagline: "Autonomous Solar Microgrid Turbines",
+                deal: "18% Volume Rebate + 5-Yr Warranty", prizeBonus: "34,000 Sovereign Pts", price: 34000, points: 34000,
+                reelTitle: "Microgrid Field Deployment", reelDuration: "02:10", youtubeId: "LXb3EKWsInQ",
+                exhibitionBooth: "Pavilion B4 • Interactive 3D Grid Simulator",
+                meetingSlot: "Nov 25 • Regional EPC Dealer Roundtable", eventTitle: "Dec 05 • Clean Grid Expo Pavilion A"
+            },
+            {
+                name: "KronoLux", sector: "Luxury", tagline: "Sovereign Reserve Collector Capsule",
+                deal: "Buy 12 Units, Get 2 Display Pieces Free", prizeBonus: "30,000 Sovereign Pts", price: 24000, points: 30000,
+                reelTitle: "Geneva Tourbillon Craft Reel", reelDuration: "01:20", youtubeId: "jNQXAC9IVRw",
+                exhibitionBooth: "Salon L1 • Vaulted Horology Showcase",
+                meetingSlot: "Nov 26 • Duty-Free & Boutique Licensing", eventTitle: "Dec 08 • Geneva-JK Gala Showcase"
+            },
+            {
+                name: "BioNova Med", sector: "Healthcare", tagline: "Portable AI Diagnostic Imaging Suite",
+                deal: "₹6,500 Instant Grant per Hospital Order", prizeBonus: "29,500 Sovereign Pts", price: 29500, points: 29500,
+                reelTitle: "AI Diagnostics Live Demo", reelDuration: "01:55", youtubeId: "ysz5S6PUM-U",
+                exhibitionBooth: "MedZone C2 • Clinical Scan Walkthrough",
+                meetingSlot: "Nov 27 • Clinical Distribution Compliance", eventTitle: "Dec 10 • Global Health Tech Forum"
+            },
+            {
+                name: "Stratos Aero", sector: "Industrial", tagline: "Heavy-Lift Autonomous Cargo Drones",
+                deal: "15% Fleet Launch Discount + Pilot Training", prizeBonus: "42,000 Sovereign Pts", price: 42000, points: 42000,
+                reelTitle: "Heavy Cargo Flight Test", reelDuration: "02:30", youtubeId: "ScMzIvxBSi4",
+                exhibitionBooth: "Hangar D9 • Full-Scale Telemetry Deck",
+                meetingSlot: "Nov 28 • Logistics Operator Briefing", eventTitle: "Dec 12 • Live Flight Demonstration"
+            },
+            {
+                name: "Nexus Cloud", sector: "Technology", tagline: "Zero-Trust Sovereign Enterprise License",
+                deal: "30% Multi-Year Dealer Margin Lock", prizeBonus: "15,000 Sovereign Pts", price: 12000, points: 15000,
+                reelTitle: "Zero-Trust Threat Defense", reelDuration: "01:15", youtubeId: "aqz-KE-bpKQ",
+                exhibitionBooth: "CyberDome A7 • Live Threat Simulation",
+                meetingSlot: "Nov 29 • Cyber Governance Partner Call", eventTitle: "Dec 14 • CISO Executive Summit"
+            },
+            {
+                name: "Solstice Grid", sector: "Industrial", tagline: "Commercial Lithium-Sulfur Storage",
+                deal: "20% Q4 Clearance + Priority Freight", prizeBonus: "27,500 Sovereign Pts", price: 27500, points: 27500,
+                reelTitle: "Gigafactory Cell Assembly", reelDuration: "01:50", youtubeId: "LXb3EKWsInQ",
+                exhibitionBooth: "Energy Hall B1 • Modular Bank Cutaway",
+                meetingSlot: "Dec 01 • Utility Partner Alignment", eventTitle: "Dec 15 • Storage Innovation Summit"
+            },
+            {
+                name: "Maison Valen", sector: "Luxury", tagline: "Resort 2027 Wholesale Capsule",
+                deal: "Net-90 Terms + 14% Early Order Bonus", prizeBonus: "22,000 Sovereign Pts", price: 19800, points: 22000,
+                reelTitle: "Milan Atelier Backstage Reel", reelDuration: "01:35", youtubeId: "ScMzIvxBSi4",
+                exhibitionBooth: "Atelier L4 • Digital Lookbook & Fabric Studio",
+                meetingSlot: "Dec 02 • Flagship Buyer Appointment", eventTitle: "Dec 16 • Private Runway Preview"
+            }
+        ];
+
+        const brandPrefixes = ["Omni", "Titan", "Lumina", "Solaris", "Vertex", "Apex", "Crown", "Zenith", "Helios", "Aether", "Nova", "Orion", "Valkyrie", "Meridian", "Hyperion", "Celestia", "Magna", "Imperium", "Polaris", "Atlas"];
+        const brandSuffixes = ["Robotics", "Steel", "Optics", "Marine", "Bio", "Mobility", "Horology", "Global", "Dynamics", "Energy", "Photonics", "Systems", "Labs", "Holdings", "Ventures", "Capital", "Foundry", "Motors", "Avionics", "Pharma"];
+        const glowPalettes = [
+            { primary: "rgba(250, 204, 21, 0.98)", alt: "rgba(56, 189, 248, 0.98)", emblemBg: "from-amber-400 to-orange-600" },
+            { primary: "rgba(56, 189, 248, 0.98)", alt: "rgba(244, 114, 182, 0.98)", emblemBg: "from-sky-500 to-indigo-600" },
+            { primary: "rgba(52, 211, 153, 0.98)", alt: "rgba(250, 204, 21, 0.98)", emblemBg: "from-emerald-500 to-teal-700" },
+            { primary: "rgba(244, 114, 182, 0.98)", alt: "rgba(167, 139, 250, 0.98)", emblemBg: "from-rose-500 to-purple-700" },
+            { primary: "rgba(167, 139, 250, 0.98)", alt: "rgba(56, 189, 248, 0.98)", emblemBg: "from-violet-500 to-fuchsia-700" }
+        ];
+
+        const carBrandVariations = [
+            { make: "Rolls-Royce Phantom", style: "limousine" },
+            { make: "Ferrari SF90 Stradale", style: "hypercar" },
+            { make: "Lamborghini Revuelto", style: "hypercar" },
+            { make: "Mercedes-Maybach S680", style: "sedan" },
+            { make: "Bentley Continental GT", style: "coupe" },
+            { make: "Porsche 911 GT3 RS", style: "hypercar" },
+            { make: "Range Rover SV Autobiography", style: "suv" },
+            { make: "Aston Martin Valhalla", style: "coupe" },
+            { make: "Bugatti Chiron Pur Sport", style: "hypercar" },
+            { make: "Maserati MC20 Cielo", style: "coupe" },
+            { make: "McLaren 750S Spider", style: "hypercar" },
+            { make: "Cadillac Escalade-V", style: "suv" },
+            { make: "BMW M8 Competition", style: "sedan" },
+            { make: "Audi RS e-tron GT", style: "coupe" }
+        ];
+
+        const heliBrandVariations = [
+            { make: "Airbus ACH160", style: "executive" },
+            { make: "Sikorsky S-92 VIP", style: "twin-heavy" },
+            { make: "Bell 525 Relentless", style: "sleek" },
+            { make: "Leonardo AW139", style: "twin-heavy" },
+            { make: "AgustaWestland AW109", style: "sleek" },
+            { make: "Boeing AH-64 Sovereign", style: "tactical" },
+            { make: "Eurocopter EC135", style: "executive" },
+            { make: "MD Helicopters MD902", style: "sleek" }
+        ];
+
+        const planeBrandVariations = [
+            { make: "Gulfstream G700", style: "ultra-jet" },
+            { make: "Boeing 747-8 VIP", style: "jumbo" },
+            { make: "Bombardier Global 8000", style: "ultra-jet" },
+            { make: "Airbus ACJ350 XWB", style: "widebody" },
+            { make: "Dassault Falcon 10X", style: "trijet" },
+            { make: "Cessna Citation Longitude", style: "ultra-jet" },
+            { make: "Embraer Lineage 1000E", style: "widebody" },
+            { make: "Concorde Sovereign SST", style: "supersonic" }
+        ];
+
+        const vehicleColorLiveries = [
+            { name: "Sovereign Gold", body1: "#FDE047", body2: "#B45309", accent: "#FFFBEB", glass: "#0F172A", glow: "#FACC15" },
+            { name: "Rosso Corsa", body1: "#FF2A4B", body2: "#991B1B", accent: "#FDE047", glass: "#090D16", glow: "#FB7185" },
+            { name: "Cobalt Sapphire", body1: "#38BDF8", body2: "#1D4ED8", accent: "#E0F2FE", glass: "#090D16", glow: "#38BDF8" },
+            { name: "Emerald Jade", body1: "#34D399", body2: "#065F46", accent: "#ECFDF5", glass: "#090D16", glow: "#34D399" },
+            { name: "Amethyst Violet", body1: "#C084FC", body2: "#581C87", accent: "#F3E8FF", glass: "#090D16", glow: "#C084FC" },
+            { name: "Solar Mandarin", body1: "#FB923C", body2: "#9A3412", accent: "#FFEDD5", glass: "#090D16", glow: "#FB923C" },
+            { name: "Pearl Platinum", body1: "#FFFFFF", body2: "#94A3B8", accent: "#F59E0B", glass: "#0F172A", glow: "#F8FAFC" },
+            { name: "Obsidian Stealth", body1: "#475569", body2: "#0F172A", accent: "#38BDF8", glass: "#020617", glow: "#38BDF8" },
+            { name: "Magenta Rose", body1: "#F472B6", body2: "#9D174D", accent: "#FCE7F3", glass: "#090D16", glow: "#F472B6" },
+            { name: "Electric Lime", body1: "#A3E635", body2: "#3F6212", accent: "#ECFCCB", glass: "#090D16", glow: "#A3E635" },
+            { name: "Turquoise Lagoon", body1: "#2DD4BF", body2: "#115E59", accent: "#CCFBF1", glass: "#090D16", glow: "#2DD4BF" },
+            { name: "Crimson Burgundy", body1: "#E11D48", body2: "#4C0519", accent: "#FCD34D", glass: "#090D16", glow: "#F43F5E" }
+        ];
+
+        // Build complete 400 Brands dataset
+        const brandsData = Array.from({ length: 400 }, (_, i) => {
+            const rankNum = String(i + 1).padStart(3, '0');
+            const seed = flagshipSeed[i % flagshipSeed.length];
+            const isTopSeed = i < flagshipSeed.length;
+            const name = isTopSeed
+                ? seed.name
+                : `${brandPrefixes[i % brandPrefixes.length]} ${brandSuffixes[Math.floor(i / 7) % brandSuffixes.length]}`;
+            const initials = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+            const slug = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+            return {
+                id: i,
+                rank: `#${rankNum}`,
+                name,
+                initials,
+                customLogo: null,
+                sector: seed.sector,
+                tagline: seed.tagline,
+                deal: seed.deal,
+                prizeBonus: seed.prizeBonus,
+                price: seed.price + (i % 5) * 1200,
+                points: seed.points + (i % 4) * 1500,
+                reelTitle: `${name} Showcase`,
+                reelDuration: seed.reelDuration,
+                youtubeId: seed.youtubeId,
+                exhibitionBooth: seed.exhibitionBooth,
+                meetingSlot: seed.meetingSlot,
+                eventTitle: seed.eventTitle,
+                mailboxAddress: `${slug}.${rankNum}@fortune400jkglobal.com`,
+                palette: glowPalettes[i % glowPalettes.length],
+                messages: [
+                    {
+                        from: `${name} Regional Desk`,
+                        time: "Live",
+                        text: `Welcome to ${name} (${rankNum}) direct star mailbox. Q4 wholesale allocations and exhibition slots are open.`
+                    }
+                ]
+            };
+        });
+
+        let activeBrand = brandsData[0];
+        let activeTab = 'shop';
+        let cart = [];
+
+        // ===== SUPABASE BACKEND (publishable key is safe to expose; access is limited by row-level security) =====
+        const SB_URL = 'https://uwzhtxmlikipknefevzd.supabase.co';
+        const SB_KEY = 'sb_publishable_IZoNIllgwe3haxlIK_t8Gw_I5QKHabx';
+        const SESSION_KEY = 'f400_session';
+        let session = null;
+        try { session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (err) {}
+        (function captureHashSession() {
+            if (!location.hash.includes('access_token=')) return;
+            const p = new URLSearchParams(location.hash.slice(1));
+            const at = p.get('access_token');
+            if (!at) return;
+            session = { access_token: at, refresh_token: p.get('refresh_token'), expires_at: Math.floor(Date.now() / 1000) + parseInt(p.get('expires_in') || '3600') };
+            try { localStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch (err) {}
+            history.replaceState(null, '', location.pathname + location.search);
+        })();
+        function userEmail() {
+            try { return JSON.parse(atob(session.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).email || ''; } catch (err) { return ''; }
+        }
+        async function ensureSession() {
+            if (!session || session.expires_at - 60 > Date.now() / 1000) return;
+            try {
+                const r = await fetch(`${SB_URL}/auth/v1/token?grant_type=refresh_token`, { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: session.refresh_token }) });
+                if (!r.ok) throw new Error('expired');
+                const d = await r.json();
+                session = { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: Math.floor(Date.now() / 1000) + d.expires_in };
+                localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+            } catch (err) { session = null; localStorage.removeItem(SESSION_KEY); }
+        }
+        const sbHeaders = (extra = {}) => ({ apikey: SB_KEY, Authorization: `Bearer ${(session && session.access_token) || SB_KEY}`, ...extra });
+        async function sbInsert(table, row, upsert = false) {
+            try {
+                await ensureSession();
+                const r = await fetch(`${SB_URL}/rest/v1/${table}`, {
+                    method: 'POST',
+                    headers: sbHeaders({ 'Content-Type': 'application/json', Prefer: upsert ? 'resolution=merge-duplicates,return=minimal' : 'return=minimal' }),
+                    body: JSON.stringify(row)
+                });
+                return r.ok;
+            } catch (err) { return false; }
+        }
+        async function sbSelect(query) {
+            try {
+                await ensureSession();
+                const r = await fetch(`${SB_URL}/rest/v1/${query}`, { headers: sbHeaders() });
+                return r.ok ? await r.json() : [];
+            } catch (err) { return []; }
+        }
+        function requireLogin() {
+            if (session) return true;
+            openAuthModal();
+            showToast('Please sign in first (we email you a one-click link).');
+            return false;
+        }
+        async function sendMagicLink(email) {
+            const r = await fetch(`${SB_URL}/auth/v1/otp?redirect_to=${encodeURIComponent(location.origin + location.pathname)}`, { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email, create_user: true }) });
+            return r.ok;
+        }
+        function signOut() { session = null; localStorage.removeItem(SESSION_KEY); location.reload(); }
+        function openAuthModal() { renderAuthModal(); document.getElementById('auth-modal').classList.remove('hidden'); document.getElementById('auth-modal').classList.add('flex'); }
+        function closeAuthModal() { const m = document.getElementById('auth-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+        function renderAuthModal() {
+            let m = document.getElementById('auth-modal');
+            if (!m) { m = document.createElement('div'); m.id = 'auth-modal'; m.className = 'fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-slate-900/60'; document.body.appendChild(m); }
+            const box = 'class="w-full max-w-sm bg-white border-2 border-amber-400 rounded-2xl p-6 space-y-3 shadow-2xl"';
+            const inp = 'class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-xs"';
+            const btn = 'class="w-full py-2.5 rounded-xl bg-amber-500 text-white font-bold text-xs uppercase tracking-widest"';
+            m.innerHTML = session ? `<div ${box}><h3 class="font-serif text-lg font-extrabold">Claim your brand</h3>
+                <p class="text-xs text-slate-600">Signed in as ${userEmail()}. Pick your star slot; the admin approves it before you can upload a logo or read the brand mailbox.</p>
+                <input id="claim-rank" type="number" min="1" max="400" placeholder="Star slot number (1-400)" ${inp}>
+                <input id="claim-company" maxlength="120" placeholder="Company name" ${inp}>
+                <button onclick="submitClaim()" ${btn}>Request ownership</button>
+                <button onclick="closeAuthModal()" class="w-full text-xs text-slate-500">Close</button></div>`
+              : `<div ${box}><h3 class="font-serif text-lg font-extrabold">Sign in</h3>
+                <p class="text-xs text-slate-600">Enter your email and we will send a one-click sign-in link. No password.</p>
+                <input id="auth-email" type="email" placeholder="you@company.com" ${inp}>
+                <button onclick="submitAuthEmail()" ${btn}>Email me the link</button>
+                <button onclick="closeAuthModal()" class="w-full text-xs text-slate-500">Close</button></div>`;
+        }
+        async function submitAuthEmail() {
+            const email = document.getElementById('auth-email').value.trim();
+            if (!email) return;
+            const ok = await sendMagicLink(email);
+            showToast(ok ? 'Check your inbox for the sign-in link.' : 'Could not send the link. Try again in a minute.');
+            if (ok) closeAuthModal();
+        }
+        async function submitClaim() {
+            const rank = parseInt(document.getElementById('claim-rank').value);
+            const company = document.getElementById('claim-company').value.trim();
+            if (!(rank >= 1 && rank <= 400)) { showToast('Enter a slot number from 1 to 400.'); return; }
+            const ok = await sbInsert('brand_claims', { brand_id: rank - 1, company });
+            showToast(ok ? `Claim for #${String(rank).padStart(3, '0')} sent. The admin will approve it.` : 'Claim failed (you may have already requested this slot).');
+            if (ok) closeAuthModal();
+        }
+        function mountAuthWidget() {
+            const w = document.createElement('div');
+            w.className = 'fixed top-3 right-3 z-[65] flex flex-wrap gap-2 items-center justify-end max-w-[90vw]';
+            const b = 'px-4 py-2.5 rounded-xl text-xs font-bold shadow-xl border-2 border-amber-400 ';
+            w.innerHTML = session
+                ? `<button onclick="openAuthModal()" class="${b}bg-amber-500 text-white">Claim brand</button><button onclick="signOut()" class="${b}bg-white text-slate-800" title="${userEmail()}">Sign out</button><a id="admin-link" href="admin.html" class="${b}bg-slate-900 text-amber-300 hidden">Admin</a>`
+                : `<button onclick="openAuthModal()" class="${b}bg-amber-500 text-white">Sign in</button>`;
+            document.body.appendChild(w);
+            if (session) {
+                ensureSession().then(() => fetch(`${SB_URL}/rest/v1/rpc/is_admin`, { method: 'POST', headers: sbHeaders({ 'Content-Type': 'application/json' }), body: '{}' }))
+                    .then(r => r && r.ok ? r.json() : false)
+                    .then(ok => { if (ok === true) document.getElementById('admin-link').classList.remove('hidden'); })
+                    .catch(() => {});
+            }
+        }
+        async function loadBackendState() {
+            const logos = await sbSelect('brand_logos?select=brand_id,brand_name,logo_path');
+            logos.forEach(l => {
+                const b = brandsData[l.brand_id];
+                if (!b) return;
+                b.customLogo = `${SB_URL}/storage/v1/object/public/logos/${l.logo_path}`;
+                if (l.brand_name) { b.name = l.brand_name; b.initials = l.brand_name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase(); }
+            });
+            const bookings = await sbSelect('bookings?select=brand_label,booking_date,booking_time&order=created_at.desc&limit=10');
+            bookings.reverse().forEach(x => addBookingRecord(`${x.brand_label}${x.booking_time ? ' @ ' + x.booking_time : ''}`));
+            if (logos.length) { renderTenStarConstellation(true); initTickers(); initGroupSelector(); }
+        }
+        async function loadBrandMessages(brand) {
+            if (brand._msgsLoaded) return;
+            brand._msgsLoaded = true;
+            const rows = await sbSelect(`brand_messages?select=sender,body,created_at&brand_id=eq.${brand.id}&order=created_at.asc&limit=50`);
+            rows.forEach(m => brand.messages.push({ from: m.sender, time: new Date(m.created_at).toLocaleString('en-IN'), text: m.body }));
+            if (rows.length && activeTab === 'mailbox' && activeBrand === brand) switchPortalTab('mailbox');
+        }
+
+        // 40 Groups of 10 Brands State
+        let currentGroupIndex = 0;
+        let fleetVariationStep = 0;
+
+        // On-Screen Single-Item Tickers State (Shifts 1 item every 1000ms)
+        let reelTickerIndex = 0;
+        let prizeTickerIndex = 0;
+
+        // 1. Shower Blessings Particle Effect on Click
+        function showerBlessings(e) {
+            const originX = e && e.clientX ? e.clientX : window.innerWidth / 2;
+            const originY = e && e.clientY ? e.clientY : window.innerHeight / 3;
+            const glyphs = ['✦', '✧', '★', '✨', '❖', '✴', '🌟'];
+            const colors = ['#D97706', '#F59E0B', '#0284C7', '#EAB308', '#10B981'];
+
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('span');
+                particle.className = 'blessing-particle font-bold select-none';
+                particle.textContent = glyphs[i % glyphs.length];
+                particle.style.left = `${originX}px`;
+                particle.style.top = `${originY}px`;
+                particle.style.color = colors[i % colors.length];
+                particle.style.fontSize = `${13 + Math.random() * 14}px`;
+
+                const angle = (Math.PI * 2 * i) / 20 + (Math.random() * 0.4);
+                const distance = 65 + Math.random() * 135;
+                const bx = Math.cos(angle) * distance;
+                const by = Math.sin(angle) * distance + 35;
+                const brot = `${(Math.random() - 0.5) * 360}deg`;
+
+                particle.style.setProperty('--bx', `${bx}px`);
+                particle.style.setProperty('--by', `${by}px`);
+                particle.style.setProperty('--brot', brot);
+
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 1400);
+            }
+        }
+
+        // 2. Render One Single Reel & One Single Prize On Screen, Shifting Every 1 Second
+        function renderSingleOnscreenTickers() {
+            const reelSlot = document.getElementById('onscreen-reel-slot');
+            const prizeSlot = document.getElementById('onscreen-prize-slot');
+
+            const reelBrand = brandsData[reelTickerIndex % brandsData.length];
+            const prizeBrand = brandsData[prizeTickerIndex % brandsData.length];
+
+            if (reelSlot) {
+                reelSlot.innerHTML = `
+                    <button onclick="showerBlessings(event); openReelModal(${reelBrand.id})" class="single-ticker-shift w-full flex items-center gap-2 text-left group">
+                        <span class="w-5 h-4 rounded bg-gradient-to-tr from-amber-500 to-sky-500 flex items-center justify-center text-[9px] text-white shrink-0">&#9654;</span>
+                        <span class="text-xs font-extrabold text-amber-200 truncate group-hover:underline">${reelBrand.rank} ${reelBrand.name}</span>
+                        <span class="text-[10px] text-slate-200 truncate hidden md:inline">• ${reelBrand.reelTitle}</span>
+                        <span class="text-[10px] font-mono text-amber-300 font-bold shrink-0 ml-auto">${reelBrand.reelDuration}</span>
+                    </button>
+                `;
+            }
+
+            if (prizeSlot) {
+                prizeSlot.innerHTML = `
+                    <button onclick="showerBlessings(event); openBrandPortal(${prizeBrand.id}, 'shop')" class="single-ticker-shift w-full flex items-center gap-2 text-left group">
+                        <span class="text-xs font-extrabold text-white truncate group-hover:underline">${prizeBrand.rank} ${prizeBrand.name}</span>
+                        <span class="text-[11px] font-semibold text-amber-200 truncate">${prizeBrand.deal}</span>
+                        <span class="text-[10px] font-mono text-emerald-300 font-bold shrink-0 ml-auto">+${prizeBrand.prizeBonus}</span>
+                    </button>
+                `;
+            }
+
+            reelTickerIndex = (reelTickerIndex + 1) % brandsData.length;
+            prizeTickerIndex = (prizeTickerIndex + 1) % brandsData.length;
+        }
+
+        // Populate 400 Brands Index Strip Below Screen
+        function initTickers() {
+            const topSamples = brandsData.slice(0, 12);
+            const brandTickerItems = topSamples.map(b => `
+                <button onclick="showerBlessings(event); openBrandPortal(${b.id}, 'shop')" class="inline-flex items-center space-x-2 hover:text-amber-700 transition group">
+                    <span class="font-mono text-amber-700 font-extrabold">${b.rank}</span>
+                    <span class="text-slate-900 font-bold group-hover:underline">${b.name}</span>
+                    <span class="text-[10px] px-1.5 py-0.2 rounded bg-amber-200/70 text-amber-950 font-semibold">${b.sector}</span>
+                </button>
+            `).join('<span class="text-amber-500 mx-2">&#9670;</span>');
+            document.getElementById('brand-ticker-track').innerHTML = brandTickerItems + '<span class="text-amber-500 mx-4">&#9670;</span>' + brandTickerItems;
+        }
+
+        // 3. Populate 40 Constellation Group Dropdown + Upload Brand Selector
+        function initGroupSelector() {
+            const select = document.getElementById('constellation-group-select');
+            let options = '';
+            for (let g = 0; g < 40; g++) {
+                const start = String(g * 10 + 1).padStart(3, '0');
+                const end = String((g + 1) * 10).padStart(3, '0');
+                options += `<option value="${g}">Convoy ${String(g + 1).padStart(2, '0')} / 40 (Brands #${start}–#${end})</option>`;
+            }
+            select.innerHTML = options;
+
+            const uploadSelect = document.getElementById('upload-brand-select');
+            uploadSelect.innerHTML = brandsData.map(b => `<option value="${b.id}">${b.rank} — ${b.name}</option>`).join('');
+        }
+
+        // 4. Deep Space Starfield inside the Sky Portion of Main Screen
+        function initDeepSpaceField() {
+            const field = document.getElementById('deep-space-stars');
+            let dots = '';
+            for (let i = 0; i < 85; i++) {
+                const top = Math.random() * 68;
+                const left = Math.random() * 100;
+                const size = 1 + Math.random() * 2.4;
+                const delay = (Math.random() * 6).toFixed(2);
+                const dur = (2.5 + Math.random() * 4.5).toFixed(2);
+                dots += `<span class="absolute rounded-full bg-amber-200/80 animate-pulse" style="top:${top}%; left:${left}%; width:${size}px; height:${size}px; animation-delay:${delay}s; animation-duration:${dur}s;"></span>`;
+            }
+            field.innerHTML = dots;
+        }
+
+        // =========================================================================
+        // 10 FLEET SLOTS: 1 PLANE + 4 HELICOPTERS + 5 CARS ON ROAD
+        // =========================================================================
+        const fleetSlotsLayout = [
+            { type: 'plane', left: '50%', top: '21%', logoOffsetTop: '-18px' },
+            { type: 'helicopter', left: '14%', top: '40%', logoOffsetTop: '-16px' },
+            { type: 'helicopter', left: '38%', top: '45%', logoOffsetTop: '-16px' },
+            { type: 'helicopter', left: '62%', top: '45%', logoOffsetTop: '-16px' },
+            { type: 'helicopter', left: '86%', top: '40%', logoOffsetTop: '-16px' },
+            { type: 'car', left: '11%', top: '82%', logoOffsetTop: '-26px' },
+            { type: 'car', left: '30.5%', top: '87%', logoOffsetTop: '-26px' },
+            { type: 'car', left: '50%', top: '81%', logoOffsetTop: '-26px' },
+            { type: 'car', left: '69.5%', top: '87%', logoOffsetTop: '-26px' },
+            { type: 'car', left: '89%', top: '82%', logoOffsetTop: '-26px' }
+        ];
+
+        function buildPureLogoVisual(b, exchangedPalette) {
+            if (b.customLogo) {
+                return `<img src="${b.customLogo}" alt="" class="w-8 h-8 sm:w-9 sm:h-9 object-contain rounded-md drop-shadow-md" />`;
+            }
+            return `
+                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-gradient-to-br ${exchangedPalette.emblemBg} text-white font-serif font-black text-xs sm:text-sm flex items-center justify-center shadow-inner">
+                    ${b.initials}
+                </div>
+            `;
+        }
+
+        function buildPlaneSvg(uid, color, spec) {
+            const isSupersonic = spec.style === 'supersonic';
+            const isJumbo = spec.style === 'jumbo' || spec.style === 'widebody';
+            return `
+                <svg viewBox="0 0 320 110" class="w-56 sm:w-72 h-20 sm:h-24 overflow-visible" style="filter: drop-shadow(0 12px 24px ${color.glow}88);">
+                    <defs>
+                        <linearGradient id="plane-grad-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="${color.body1}" />
+                            <stop offset="100%" stop-color="${color.body2}" />
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="32" cy="64" rx="22" ry="5" fill="${color.glow}" opacity="0.65" />
+                    <ellipse cx="115" cy="74" rx="18" ry="4" fill="#38BDF8" opacity="0.7" />
+                    <path d="M44 56 L22 16 L54 16 L76 54 Z" fill="url(#plane-grad-${uid})" stroke="${color.accent}" stroke-width="1.5"/>
+                    <path d="M120 56 L84 22 L108 22 L156 56 Z" fill="${color.body2}" stroke="${color.accent}" stroke-width="1.2"/>
+                    ${isSupersonic
+                        ? `<path d="M36 60 L298 63 L314 66 L284 72 L40 70 Z" fill="url(#plane-grad-${uid})" stroke="${color.accent}" stroke-width="1.8"/>`
+                        : `<path d="M38 56 C42 46, 220 44, 272 52 C294 56, 306 63, 308 66 C306 71, 285 74, 255 74 L48 72 C38 72, 34 64, 38 56 Z" fill="url(#plane-grad-${uid})" stroke="${color.accent}" stroke-width="1.8"/>`
+                    }
+                    ${isJumbo ? `<path d="M180 46 C205 40, 248 42, 266 51 L180 51 Z" fill="${color.body1}" stroke="${color.accent}" stroke-width="1.2"/>` : ''}
+                    <path d="M46 63 L282 65" stroke="${color.accent}" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M266 55 L286 60 L268 62 Z" fill="${color.glass}" stroke="${color.accent}" stroke-width="1"/>
+                    <g fill="${color.accent}" opacity="0.9">
+                        <circle cx="95" cy="57" r="2.2"/><circle cx="110" cy="57" r="2.2"/><circle cx="125" cy="57" r="2.2"/>
+                        <circle cx="140" cy="57" r="2.2"/><circle cx="155" cy="57" r="2.2"/><circle cx="170" cy="57" r="2.2"/>
+                        <circle cx="185" cy="57" r="2.2"/><circle cx="200" cy="57" r="2.2"/><circle cx="215" cy="57" r="2.2"/>
+                        <circle cx="230" cy="57" r="2.2"/>
+                    </g>
+                    <path d="M135 67 L88 98 L116 98 L178 68 Z" fill="url(#plane-grad-${uid})" stroke="${color.accent}" stroke-width="1.5"/>
+                    <rect x="128" y="70" width="32" height="10" rx="5" fill="${color.body2}" stroke="${color.accent}" stroke-width="1.3"/>
+                </svg>
+            `;
+        }
+
+        function buildHelicopterSvg(uid, color, spec) {
+            const isTwinHeavy = spec.style === 'twin-heavy';
+            const isTactical = spec.style === 'tactical';
+            return `
+                <svg viewBox="0 0 210 105" class="w-36 sm:w-44 h-20 sm:h-24 overflow-visible" style="filter: drop-shadow(0 10px 18px ${color.glow}88);">
+                    <defs>
+                        <linearGradient id="heli-grad-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="${color.body1}" />
+                            <stop offset="100%" stop-color="${color.body2}" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M76 82 L72 93 M126 82 L130 93 M58 93 L148 93 C153 93, 156 90, 158 87" stroke="${color.accent}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                    <path d="M22 50 L78 52 L78 62 L24 56 Z" fill="url(#heli-grad-${uid})" stroke="${color.accent}" stroke-width="1.4"/>
+                    <path d="M16 34 L28 34 L34 66 L20 66 Z" fill="${color.body2}" stroke="${color.accent}" stroke-width="1.4"/>
+                    <circle cx="24" cy="50" r="8" fill="none" stroke="${color.accent}" stroke-width="2" stroke-dasharray="4 3"/>
+                    ${isTactical
+                        ? `<polygon points="68,44 128,42 168,62 152,78 72,78" fill="url(#heli-grad-${uid})" stroke="${color.accent}" stroke-width="1.8"/>`
+                        : `<path d="M68 52 C74 36, 122 36, 148 48 C164 55, 170 66, 162 76 C154 83, 84 83, 72 74 C66 68, 65 59, 68 52 Z" fill="url(#heli-grad-${uid})" stroke="${color.accent}" stroke-width="1.8"/>`
+                    }
+                    ${isTwinHeavy ? `<rect x="86" y="33" width="38" height="10" rx="4" fill="${color.body2}" stroke="${color.accent}" stroke-width="1.3"/>` : ''}
+                    <path d="M126 44 C144 46, 159 55, 161 66 L126 66 Z" fill="${color.glass}" stroke="${color.accent}" stroke-width="1.2"/>
+                    <path d="M72 68 L158 68" stroke="${color.accent}" stroke-width="2.4" stroke-linecap="round"/>
+                    <rect x="104" y="24" width="6" height="14" fill="${color.accent}"/>
+                    <g class="heli-main-rotor">
+                        <rect x="16" y="21" width="182" height="4.5" rx="2.2" fill="${color.accent}" opacity="0.92"/>
+                        <circle cx="107" cy="23" r="4.5" fill="${color.body1}" stroke="${color.accent}" stroke-width="1.5"/>
+                    </g>
+                </svg>
+            `;
+        }
+
+        function buildCarSvg(uid, color, spec) {
+            const isSuv = spec.style === 'suv';
+            const isLimo = spec.style === 'limousine';
+            const isHyper = spec.style === 'hypercar';
+
+            let bodyPath = `M18 62 L24 46 L54 42 L84 26 L142 26 L168 43 L194 48 L198 64 L18 64 Z`;
+            if (isSuv) {
+                bodyPath = `M16 62 L20 28 L142 26 L166 42 L195 47 L198 64 L16 64 Z`;
+            } else if (isLimo) {
+                bodyPath = `M12 62 L18 44 L48 41 L74 26 L154 26 L176 42 L202 47 L204 64 L12 64 Z`;
+            } else if (isHyper) {
+                bodyPath = `M14 62 L22 44 L56 42 L92 27 L144 28 L182 45 L202 53 L200 64 L14 64 Z`;
+            }
+
+            return `
+                <svg viewBox="0 0 216 84" class="w-36 sm:w-44 h-16 sm:h-20 overflow-visible" style="filter: drop-shadow(0 8px 16px ${color.glow}88);">
+                    <defs>
+                        <linearGradient id="car-grad-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="${color.body1}" />
+                            <stop offset="100%" stop-color="${color.body2}" />
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="108" cy="74" rx="84" ry="5" fill="${color.glow}" opacity="0.55" />
+                    ${isHyper ? `<path d="M18 43 L14 32 L34 34 L32 43 Z" fill="${color.body2}" stroke="${color.accent}" stroke-width="1.3"/>` : ''}
+                    <path d="${bodyPath}" fill="url(#car-grad-${uid})" stroke="${color.accent}" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M58 42 L85 29 L139 29 L161 42 Z" fill="${color.glass}" stroke="${color.accent}" stroke-width="1.1"/>
+                    <path d="M26 51 L192 53" stroke="${color.accent}" stroke-width="2" stroke-linecap="round"/>
+                    <ellipse cx="195" cy="52" rx="4.5" ry="2.5" fill="#FEF08A" />
+                    <rect x="15" y="49" width="5" height="4" rx="1" fill="#FB7185" />
+                    <g transform="translate(54, 64)">
+                        <circle cx="0" cy="0" r="13.5" fill="#090D16" stroke="${color.accent}" stroke-width="2"/>
+                        <g class="wheel-rim-spin">
+                            <circle cx="0" cy="0" r="7.5" fill="none" stroke="${color.body1}" stroke-width="2" stroke-dasharray="3 2"/>
+                            <circle cx="0" cy="0" r="2.5" fill="${color.accent}"/>
+                        </g>
+                    </g>
+                    <g transform="translate(162, 64)">
+                        <circle cx="0" cy="0" r="13.5" fill="#090D16" stroke="${color.accent}" stroke-width="2"/>
+                        <g class="wheel-rim-spin">
+                            <circle cx="0" cy="0" r="7.5" fill="none" stroke="${color.body1}" stroke-width="2" stroke-dasharray="3 2"/>
+                            <circle cx="0" cy="0" r="2.5" fill="${color.accent}"/>
+                        </g>
+                    </g>
+                </svg>
+            `;
+        }
+
+        function renderTenStarConstellation(isNewGroup = true) {
+            const mount = document.getElementById('galaxy-stars-mount');
+            const startIdx = currentGroupIndex * 10;
+            const groupBrands = brandsData.slice(startIdx, startIdx + 10);
+
+            const startStr = String(startIdx + 1).padStart(3, '0');
+            const endStr = String(startIdx + 10).padStart(3, '0');
+            const statusEl = document.getElementById('rotation-status-text');
+            if (statusEl) {
+                statusEl.textContent = `Active Fleet: Group ${String(currentGroupIndex + 1).padStart(2, '0')} of 40 (#${startStr}–#${endStr}) • 1 Plane, 4 Helicopters & 5 Cars Boarded`;
+            }
+            const selectEl = document.getElementById('constellation-group-select');
+            if (selectEl) selectEl.value = String(currentGroupIndex);
+
+            mount.innerHTML = groupBrands.map((b, slotIdx) => {
+                const slot = fleetSlotsLayout[slotIdx];
+                const colorLivery = vehicleColorLiveries[(b.id + slotIdx * 3 + fleetVariationStep * 5) % vehicleColorLiveries.length];
+                const exchangedPalette = glowPalettes[(b.id + fleetVariationStep) % glowPalettes.length];
+
+                let vehicleSvg = '';
+                let motionClass = '';
+                if (slot.type === 'plane') {
+                    const planeSpec = planeBrandVariations[(b.id + fleetVariationStep) % planeBrandVariations.length];
+                    vehicleSvg = buildPlaneSvg(`${b.id}-${slotIdx}`, colorLivery, planeSpec);
+                    motionClass = 'air-hover-bob';
+                } else if (slot.type === 'helicopter') {
+                    const heliSpec = heliBrandVariations[(b.id + slotIdx + fleetVariationStep) % heliBrandVariations.length];
+                    vehicleSvg = buildHelicopterSvg(`${b.id}-${slotIdx}`, colorLivery, heliSpec);
+                    motionClass = 'air-hover-bob';
+                } else {
+                    const carSpec = carBrandVariations[(b.id + slotIdx * 2 + fleetVariationStep) % carBrandVariations.length];
+                    vehicleSvg = buildCarSvg(`${b.id}-${slotIdx}`, colorLivery, carSpec);
+                    motionClass = 'car-road-bob';
+                }
+
+                const hoverDelay = ((slotIdx % 5) * 0.25).toFixed(2);
+
+                return `
+                    <div id="fleet-slot-${slotIdx}"
+                         onclick="showerBlessings(event); openBrandPortal(${b.id}, 'shop')"
+                         style="left: ${slot.left}; top: ${slot.top}; --star-glow: ${colorLivery.glow}; --star-glow-alt: ${exchangedPalette.alt};"
+                         class="fleet-unit-wrapper ${isNewGroup ? '' : 'fleet-exchange-fx'} cursor-pointer select-none group">
+                        <div class="${motionClass} relative flex items-center justify-center" style="animation-delay: ${hoverDelay}s;">
+                            <div class="boarded-logo-pod" style="top: ${slot.logoOffsetTop}; animation-delay: ${(slotIdx * 0.05).toFixed(2)}s;">
+                                <div class="diamond-logo-bg w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center">
+                                    <div class="diamond-logo-inner flex items-center justify-center">
+                                        ${buildPureLogoVisual(b, exchangedPalette)}
+                                    </div>
+                                </div>
+                            </div>
+                            ${vehicleSvg}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function exchangeStarPositionsAndLight() {
+            fleetVariationStep++;
+            renderTenStarConstellation(false);
+        }
+
+        function advanceConstellationGroup() {
+            currentGroupIndex = (currentGroupIndex + 1) % 40;
+            fleetVariationStep++;
+            renderTenStarConstellation(true);
+        }
+
+        function jumpToConstellationGroup(groupIdx) {
+            if (isNaN(groupIdx) || groupIdx < 0 || groupIdx >= 40) return;
+            currentGroupIndex = groupIdx;
+            renderTenStarConstellation(true);
+            resetRotationTimers();
+        }
+
+        function jumpToSearchedBrand(query) {
+            const q = query.trim().toLowerCase();
+            if (!q) return;
+            const found = brandsData.find(b => b.name.toLowerCase().includes(q) || b.rank.toLowerCase().includes(q));
+            if (found) {
+                const targetGroup = Math.floor(found.id / 10);
+                if (targetGroup !== currentGroupIndex) {
+                    currentGroupIndex = targetGroup;
+                    renderTenStarConstellation(true);
+                    resetRotationTimers();
+                }
+            }
+        }
+
+        let groupRotationTimer = null;
+        let lightExchangeTimer = null;
+        let singleTickerTimer = null;
+
+        function resetRotationTimers() {
+            clearInterval(groupRotationTimer);
+            clearInterval(lightExchangeTimer);
+            clearInterval(singleTickerTimer);
+
+            // Shift 1 reel & 1 prize on screen every 1 second
+            singleTickerTimer = setInterval(() => {
+                renderSingleOnscreenTickers();
+            }, 1000);
+
+            lightExchangeTimer = setInterval(() => {
+                exchangeStarPositionsAndLight();
+            }, 2000);
+
+            groupRotationTimer = setInterval(() => {
+                advanceConstellationGroup();
+            }, 4000);
+        }
+
+        // 5. Brand Logo Upload Handlers
+        function openLogoUploadModal(preselectBrandId = null) {
+            const modal = document.getElementById('logo-upload-modal');
+            if (preselectBrandId !== null) {
+                document.getElementById('upload-brand-select').value = String(preselectBrandId);
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLogoUploadModal() {
+            const modal = document.getElementById('logo-upload-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function previewUploadedLogo(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                document.getElementById('upload-logo-preview').src = evt.target.result;
+                document.getElementById('upload-logo-preview-wrap').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function handleBrandLogoUpload(e) {
+            e.preventDefault();
+            if (!requireLogin()) return;
+            const brandId = parseInt(document.getElementById('upload-brand-select').value);
+            const newName = document.getElementById('upload-brand-name').value.trim();
+            const fileInput = document.getElementById('upload-logo-file');
+            const file = fileInput.files[0];
+            if (!file) return;
+            if (file.size > 2 * 1024 * 1024) { showToast('Logo must be under 2 MB.'); return; }
+
+            const ext = (file.name.split('.').pop() || 'png').toLowerCase().replace(/[^a-z0-9]/g, '');
+            const path = `brand-${brandId}-${Date.now()}.${ext}`;
+            let publicUrl = null;
+            try {
+                const up = await fetch(`${SB_URL}/storage/v1/object/logos/${path}`, {
+                    method: 'POST',
+                    headers: sbHeaders({ 'Content-Type': file.type || 'image/png' }),
+                    body: file
+                });
+                if (up.ok) {
+                    publicUrl = `${SB_URL}/storage/v1/object/public/logos/${path}`;
+                    await sbInsert('brand_logos', { brand_id: brandId, brand_name: newName || null, logo_path: path, updated_at: new Date().toISOString() }, true);
+                }
+            } catch (err) { /* fall through to local preview */ }
+
+            const finish = (logoSrc, saved) => {
+                const b = brandsData[brandId];
+                b.customLogo = logoSrc;
+                if (newName) {
+                    b.name = newName;
+                    b.initials = newName.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+                }
+                currentGroupIndex = Math.floor(brandId / 10);
+                renderTenStarConstellation(true);
+                resetRotationTimers();
+                initTickers();
+                initGroupSelector();
+                closeLogoUploadModal();
+                fileInput.value = '';
+                document.getElementById('upload-brand-name').value = '';
+                document.getElementById('upload-logo-preview-wrap').classList.add('hidden');
+                showerBlessings(e);
+                showToast(saved
+                    ? `${b.rank} ${b.name} logo saved and boarded onto Convoy ${String(currentGroupIndex + 1).padStart(2, '0')}!`
+                    : `${b.rank} ${b.name} logo shown on this device only (not saved: your brand claim must be approved first; PNG, JPG, WEBP or SVG under 2 MB).`);
+            };
+
+            if (publicUrl) { finish(publicUrl, true); }
+            else {
+                const reader = new FileReader();
+                reader.onload = evt => finish(evt.target.result, false);
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // 6. Brand Facet Command Portal
+        function openBrandPortal(brandId, initialTab = 'shop') {
+            activeBrand = brandsData.find(b => b.id === brandId) || brandsData[0];
+            document.getElementById('portal-rank').textContent = activeBrand.rank;
+            document.getElementById('portal-brand-name').textContent = activeBrand.name;
+            document.getElementById('portal-sector').textContent = `${activeBrand.sector} • ${activeBrand.mailboxAddress}`;
+
+            const modal = document.getElementById('brand-portal-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            switchPortalTab(initialTab);
+            loadBrandMessages(activeBrand);
+        }
+
+        function closeBrandPortal() {
+            const modal = document.getElementById('brand-portal-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openGlobalMailbox() {
+            openBrandPortal(activeBrand.id, 'mailbox');
+        }
+
+        function switchPortalTab(tab) {
+            activeTab = tab;
+            document.querySelectorAll('.portal-tab-btn').forEach(btn => {
+                btn.classList.remove('border-amber-600', 'text-amber-900');
+                btn.classList.add('border-transparent', 'text-slate-500');
+            });
+            const activeBtn = document.getElementById(`tab-btn-${tab}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-transparent', 'text-slate-500');
+                activeBtn.classList.add('border-amber-600', 'text-amber-900');
+            }
+
+            const body = document.getElementById('portal-body');
+            const b = activeBrand;
+
+            if (tab === 'shop') {
+                body.innerHTML = `
+                    <div class="grid md:grid-cols-2 gap-6 items-center">
+                        <div class="p-6 rounded-2xl bg-amber-50 border border-amber-300 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded bg-emerald-600 text-white text-[10px] font-mono font-bold">VERIFIED WHOLESALE ALLOCATION</span>
+                                <button onclick="closeBrandPortal(); openLogoUploadModal(${b.id});" class="text-[10px] font-mono font-bold text-amber-900 underline hover:text-amber-700">&#8679; Update Logo</button>
+                            </div>
+                            <h4 class="font-serif text-2xl font-extrabold text-slate-900">${b.tagline}</h4>
+                            <p class="text-xs text-slate-700 leading-relaxed">Direct factory-to-dealer allocation through Fortune 400 JK Global bonded logistics. Includes priority warranty and Sovereign Prize points.</p>
+                            <div class="p-3 rounded-lg bg-white border border-amber-300 text-xs text-amber-950 font-bold">
+                                Deal Applied: ${b.deal}
+                            </div>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-white border border-slate-200 space-y-5 shadow-sm">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-xs text-slate-500 uppercase font-mono font-bold">Wholesale Lot Price</span>
+                                <span class="font-serif text-3xl font-extrabold text-slate-900">₹${b.price.toLocaleString('en-IN')}</span>
+                            </div>
+                            <div class="flex justify-between text-xs border-t border-slate-200 pt-3">
+                                <span class="text-slate-600">Sovereign Prize Reward:</span>
+                                <span class="text-amber-700 font-mono font-bold">+${b.points.toLocaleString('en-IN')} PTS</span>
+                            </div>
+                            <button onclick="showerBlessings(event); addToCart('${b.name}', '${b.tagline}', ${b.price}, ${b.points}, ${b.id}); closeBrandPortal();" class="w-full py-3.5 rounded-xl bg-amber-500 text-white font-bold text-xs uppercase tracking-widest hover:bg-amber-600 transition shadow-md">
+                                Add Allocation to Deal Vault
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (tab === 'exhibition') {
+                body.innerHTML = `
+                    <div class="space-y-5">
+                        <div class="rounded-2xl bg-gradient-to-br from-amber-50 via-white to-sky-50 border border-amber-300 p-8 text-center space-y-3">
+                            <span class="px-3 py-1 rounded-full bg-amber-500 text-white text-[10px] font-mono font-bold uppercase">360° Interactive Brand Pavilion</span>
+                            <h4 class="font-serif text-2xl font-extrabold text-slate-900">${b.exhibitionBooth}</h4>
+                            <p class="text-xs text-slate-700 max-w-xl mx-auto">Inspect live telemetry, flagship product reels, and bilateral exhibition showcases curated by ${b.name}.</p>
+                            <div class="pt-3 flex flex-wrap justify-center gap-3">
+                                <button onclick="closeBrandPortal(); openReelModal(${b.id});" class="px-5 py-2.5 rounded-lg bg-amber-500 text-white text-xs font-bold uppercase tracking-wider hover:bg-amber-600 transition shadow">
+                                    &#9654; Play Exhibition Reel (${b.reelDuration})
+                                </button>
+                                <button onclick="switchPortalTab('bookings')" class="px-5 py-2.5 rounded-lg border-2 border-amber-500 text-amber-900 text-xs font-bold hover:bg-amber-50 transition">
+                                    Schedule Guided Booth Tour
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (tab === 'bookings') {
+                body.innerHTML = `
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="p-5 rounded-xl bg-amber-50 border border-amber-300 space-y-3">
+                            <span class="text-[10px] font-mono font-bold uppercase text-amber-800">Upcoming Brand Summit &amp; Briefing</span>
+                            <h4 class="font-serif text-lg font-extrabold text-slate-900">${b.meetingSlot}</h4>
+                            <p class="text-xs text-slate-700">Flagship Event: <strong class="text-slate-900">${b.eventTitle}</strong></p>
+                            <button onclick="showerBlessings(event); addBookingRecord('${b.name} — ${b.meetingSlot}'); showToast('Reserved VIP seat for ${b.name} briefing.');" class="mt-2 px-4 py-2 rounded-lg bg-amber-500 text-white text-xs font-bold hover:bg-amber-600 transition">
+                                RSVP for Keynote &amp; Briefing
+                            </button>
+                        </div>
+                        <form onsubmit="submitPortalBooking(event)" class="p-5 rounded-xl bg-white border border-slate-200 space-y-3">
+                            <h4 class="font-serif text-base font-extrabold text-slate-900">Book 1-on-1 Executive Session</h4>
+                            <input type="date" id="portal-book-date" required class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900">
+                            <select id="portal-book-type" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 font-semibold">
+                                <option>Sovereign Apex Holo-Chamber</option>
+                                <option>Private Wholesale Contract Desk</option>
+                                <option>Exhibition VIP Walkthrough</option>
+                            </select>
+                            <button type="submit" class="w-full py-2.5 rounded-lg bg-amber-500 text-white font-bold text-xs uppercase tracking-wider hover:bg-amber-600 transition">
+                                Confirm Brand Appointment
+                            </button>
+                        </form>
+                    </div>
+                `;
+            } else if (tab === 'mailbox') {
+                const msgsHtml = b.messages.map(m => `
+                    <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1">
+                        <div class="flex justify-between text-[10px] font-mono">
+                            <span class="text-amber-900 font-bold">${m.from}</span>
+                            <span class="text-slate-500">${m.time}</span>
+                        </div>
+                        <p class="text-xs text-slate-800 leading-relaxed">${m.text}</p>
+                    </div>
+                `).join('');
+
+                body.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-50 px-4 py-2.5 rounded-xl border border-amber-300">
+                            <div class="text-xs">
+                                <span class="text-slate-600">Dedicated Brand Desk:</span>
+                                <span class="font-mono text-amber-900 font-bold ml-1">${b.mailboxAddress}</span>
+                            </div>
+                            <span class="text-[10px] font-mono font-bold text-emerald-700">END-TO-END ENCRYPTED</span>
+                        </div>
+
+                        <div class="space-y-3 max-h-48 overflow-y-auto pr-1">
+                            ${msgsHtml}
+                        </div>
+
+                        <form onsubmit="sendBrandMail(event)" class="flex gap-2.5 pt-2">
+                            <input type="text" id="mailbox-input" required placeholder="Write direct dispatch to ${b.name}..." class="flex-1 bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500">
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 text-white font-bold text-xs uppercase tracking-wider hover:bg-amber-600 transition">
+                                Send Mail
+                            </button>
+                        </form>
+                    </div>
+                `;
+            }
+        }
+
+        function sendBrandMail(e) {
+            e.preventDefault();
+            if (!requireLogin()) return;
+            const input = document.getElementById('mailbox-input');
+            const text = input.value.trim();
+            if (!text) return;
+            sbInsert('brand_messages', { brand_id: activeBrand.id, sender: userEmail() || 'Authorized Dealer', body: text }).then(ok => { if (!ok) showToast('Message saved on this device only (network issue).'); });
+
+            activeBrand.messages.push({
+                from: "You (Authorized Dealer)",
+                time: "Just now",
+                text
+            });
+            input.value = '';
+            switchPortalTab('mailbox');
+            showToast(`Dispatched directly to ${activeBrand.mailboxAddress}`);
+        }
+
+        function submitPortalBooking(e) {
+            e.preventDefault();
+            if (!requireLogin()) return;
+            const date = document.getElementById('portal-book-date').value;
+            const type = document.getElementById('portal-book-type').value;
+            sbInsert('bookings', { brand_label: `${activeBrand.rank} ${activeBrand.name}`, booking_date: String(date), booking_type: String(type) });
+            addBookingRecord(`${activeBrand.rank} ${activeBrand.name} (${date})`);
+            closeBrandPortal();
+            showToast(`Booked ${type} with ${activeBrand.name} on ${date}.`);
+        }
+
+        // 7. Video Reel Lightbox Handlers
+        function extractYouTubeVideoId(urlStr) {
+            if (!urlStr) return null;
+            const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+            const match = urlStr.match(regExp);
+            return match ? match[1] : null;
+        }
+
+        function openReelModal(brandId) {
+            const b = brandsData.find(item => item.id === brandId) || brandsData[0];
+            document.getElementById('reel-modal-title').textContent = `${b.rank} ${b.name} — Cinema Showcase`;
+            document.getElementById('reel-stage-headline').textContent = b.reelTitle;
+            document.getElementById('reel-stage-sub').textContent = `${b.tagline} • ${b.exhibitionBooth}`;
+
+            const defaultYtUrl = `https://www.youtube.com/watch?v=${b.youtubeId}`;
+            document.getElementById('youtube-url-input').value = defaultYtUrl;
+            document.getElementById('reel-youtube-iframe').src = `https://www.youtube.com/embed/${b.youtubeId}?autoplay=1&rel=0`;
+
+            document.getElementById('reel-jump-btn').onclick = () => {
+                closeReelModal();
+                openBrandPortal(b.id, 'exhibition');
+            };
+            const modal = document.getElementById('reel-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function loadCustomYoutubeReel(e) {
+            e.preventDefault();
+            const urlVal = document.getElementById('youtube-url-input').value.trim();
+            const videoId = extractYouTubeVideoId(urlVal);
+            if (!videoId) {
+                showToast('Please paste a valid youtube.com or youtu.be video link.');
+                return;
+            }
+            document.getElementById('reel-youtube-iframe').src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+            document.getElementById('reel-stage-headline').textContent = 'Custom YouTube Showcase Stream';
+            document.getElementById('reel-stage-sub').textContent = urlVal;
+            showToast('Playing YouTube video reel!');
+        }
+
+        function closeReelModal() {
+            const modal = document.getElementById('reel-modal');
+            document.getElementById('reel-youtube-iframe').src = '';
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 8. Holographic Meeting Chamber Handlers
+        function switchMeetingBrand(val) {
+            document.getElementById('meeting-guest-label').textContent = val;
+            const score = (94 + Math.random() * 5.5).toFixed(1) + '%';
+            document.getElementById('deal-confidence-meter').textContent = score;
+            showToast(`Holo-Seat aligned with ${val}`);
+        }
+
+        function sealHolographicContract(e) {
+            showerBlessings(e);
+            showToast('Biometric Holo-Contract sealed! Term sheet dispatched to Brand Mailbox.');
+        }
+
+        function toggleBtnState(btn, onText, offText) {
+            const isOff = btn.textContent === offText;
+            btn.textContent = isOff ? onText : offText;
+            btn.classList.toggle('text-emerald-700', isOff);
+            btn.classList.toggle('border-emerald-500', isOff);
+        }
+
+        function handleQuickRoomBooking(e) {
+            e.preventDefault();
+            if (!requireLogin()) return;
+            showerBlessings(e);
+            const brand = document.getElementById('room-brand-select').value;
+            const date = document.getElementById('room-date').value;
+            const time = document.getElementById('room-time').value;
+            sbInsert('bookings', { brand_label: brand, booking_date: String(date), booking_time: String(time) });
+            addBookingRecord(`${brand} • ${date} @ ${time}`);
+            showToast(`Reserved Holo-Pod slot with ${brand}.`);
+        }
+
+        function addBookingRecord(label) {
+            const ul = document.getElementById('confirmed-bookings-list');
+            const li = document.createElement('li');
+            li.className = 'p-2 rounded-lg bg-amber-50 border border-amber-300 flex justify-between gap-2 font-medium';
+            li.innerHTML = `<span class="truncate">${label}</span><span class="text-amber-800 font-mono font-bold shrink-0">CONFIRMED</span>`;
+            ul.prepend(li);
+        }
+
+        // 9. Deal Vault Cart Logic
+        function addToCart(brand, item, price, points, brandId) {
+            cart.push({ brand, item, price, points, brand_id: brandId });
+            updateCartUI();
+            showToast(`Locked ${brand} allocation into Deal Vault.`);
+        }
+
+        function removeFromCart(idx) {
+            cart.splice(idx, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').textContent = cart.length;
+            const list = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-500 text-center py-10">No wholesale deals locked in yet.</p>`;
+                document.getElementById('cart-total').textContent = '₹0';
+                document.getElementById('cart-points').textContent = '0 PTS';
+                return;
+            }
+            let total = 0, pts = 0;
+            list.innerHTML = cart.map((c, i) => {
+                total += c.price;
+                pts += c.points;
+                return `
+                    <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 flex justify-between items-start gap-2">
+                        <div>
+                            <div class="text-[10px] font-mono font-bold text-amber-800">${c.brand}</div>
+                            <div class="text-xs font-extrabold text-slate-900">${c.item}</div>
+                            <div class="text-xs text-slate-700 mt-0.5">₹${c.price.toLocaleString('en-IN')}</div>
+                        </div>
+                        <button onclick="removeFromCart(${i})" class="text-[11px] font-semibold text-slate-500 hover:text-rose-600">Remove</button>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('cart-total').textContent = `₹${total.toLocaleString('en-IN')}`;
+            document.getElementById('cart-points').textContent = `${pts.toLocaleString('en-IN')} PTS`;
+        }
+
+        function toggleCartDrawer() {
+            document.getElementById('cart-drawer').classList.toggle('hidden');
+        }
+
+        async function completeDealCheckout() {
+            if (cart.length === 0) {
+                showToast('Add a brand allocation before checking out.');
+                return;
+            }
+            if (!requireLogin()) return;
+            if (typeof Razorpay === 'undefined') { showToast('Payment window could not load. Check your internet and try again.'); return; }
+            await ensureSession();
+            const fnHeaders = { apikey: SB_KEY, Authorization: `Bearer ${session.access_token}`, 'Content-Type': 'application/json' };
+            showToast('Starting secure payment...');
+            let order;
+            try {
+                const r = await fetch(`${SB_URL}/functions/v1/create-order`, { method: 'POST', headers: fnHeaders, body: JSON.stringify({ items: cart }) });
+                order = await r.json();
+                if (!r.ok) { showToast(order.error || 'Could not start payment.'); return; }
+            } catch (err) { showToast('Network problem. Your cart is safe, please try again.'); return; }
+
+            const rzp = new Razorpay({
+                key: order.key_id,
+                amount: order.amount,
+                currency: 'INR',
+                order_id: order.order_id,
+                name: 'FORTUNE 400 JK GLOBAL',
+                description: 'Wholesale Deal Vault order',
+                prefill: { email: order.email },
+                theme: { color: '#D97706' },
+                handler: async (resp) => {
+                    try {
+                        const v = await fetch(`${SB_URL}/functions/v1/verify-payment`, { method: 'POST', headers: fnHeaders, body: JSON.stringify(resp) });
+                        const d = await v.json();
+                        if (!v.ok) { showToast(d.error || 'Payment could not be verified. Contact support with your payment ID: ' + resp.razorpay_payment_id); return; }
+                        cart = [];
+                        updateCartUI();
+                        toggleCartDrawer();
+                        showToast(`Payment received. Order confirmed and ${d.points.toLocaleString('en-IN')} Sovereign Points credited.`);
+                    } catch (err) { showToast('Paid, but confirmation failed. Save your payment ID: ' + resp.razorpay_payment_id); }
+                },
+                modal: { ondismiss: () => showToast('Payment cancelled. Your cart is saved.') }
+            });
+            rzp.open();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 4200);
+        }
+
+        // Boot
+        initTickers();
+        initGroupSelector();
+        initDeepSpaceField();
+        renderSingleOnscreenTickers();
+        renderTenStarConstellation(true);
+        resetRotationTimers();
+        loadBackendState();
+        mountAuthWidget();
+    </script>
+</body>
+</html>
