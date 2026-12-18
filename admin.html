@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fortune 400 Admin</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-amber-50 text-slate-900 p-4 sm:p-8"><div class="max-w-5xl mx-auto space-y-6" id="app"></div>
+<script>
+const SB_URL='https://uwzhtxmlikipknefevzd.supabase.co',SB_KEY='sb_publishable_IZoNIllgwe3haxlIK_t8Gw_I5QKHabx',SK='f400_session';
+let session=null;try{session=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
+if(location.hash.includes('access_token=')){const p=new URLSearchParams(location.hash.slice(1));if(p.get('access_token')){session={access_token:p.get('access_token'),refresh_token:p.get('refresh_token'),expires_at:Math.floor(Date.now()/1000)+parseInt(p.get('expires_in')||'3600')};localStorage.setItem(SK,JSON.stringify(session));history.replaceState(null,'',location.pathname)}}
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function refresh(){if(!session||session.expires_at-60>Date.now()/1000)return;try{const r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:session.refresh_token})});if(!r.ok)throw 0;const d=await r.json();session={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Math.floor(Date.now()/1000)+d.expires_in};localStorage.setItem(SK,JSON.stringify(session))}catch(e){session=null;localStorage.removeItem(SK)}}
+const H=(x={})=>({apikey:SB_KEY,Authorization:'Bearer '+(session?session.access_token:SB_KEY),'Content-Type':'application/json',...x});
+const get=async q=>{const r=await fetch(SB_URL+'/rest/v1/'+q,{headers:H()});return r.ok?r.json():[]};
+async function setClaim(id,status){await fetch(SB_URL+'/rest/v1/brand_claims?id=eq.'+id,{method:'PATCH',headers:H({Prefer:'return=minimal'}),body:JSON.stringify({status})});load()}
+async function link(){const email=document.getElementById('em').value.trim();if(!email)return;const r=await fetch(SB_URL+'/auth/v1/otp?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,create_user:true})});alert(r.ok?'Check your inbox for the link.':'Could not send link.')}
+function out(){localStorage.removeItem(SK);location.reload()}
+function table(title,cols,rows){return `<section class="bg-white rounded-2xl border border-amber-300 p-4 overflow-x-auto"><h2 class="font-bold mb-2">${title} (${rows.length})</h2><table class="w-full text-xs"><thead><tr>${cols.map(c=>`<th class="text-left p-1 text-slate-500">${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr class="border-t">${cols.map(c=>`<td class="p-1 align-top">${c[1](r)}</td>`).join('')}</tr>`).join('')||'<tr><td class="p-2 text-slate-400">Nothing yet</td></tr>'}</tbody></table></section>`}
+async function load(){
+ const app=document.getElementById('app');await refresh();
+ if(!session){app.innerHTML=`<div class="max-w-sm mx-auto bg-white rounded-2xl border-2 border-amber-400 p-6 space-y-3"><h1 class="font-bold text-lg">Admin sign in</h1><input id="em" type="email" placeholder="admin email" class="w-full border rounded-xl px-3 py-2 text-sm"><button onclick="link()" class="w-full py-2.5 rounded-xl bg-amber-500 text-white font-bold text-sm">Email me the link</button></div>`;return}
+ const r=await fetch(SB_URL+'/rest/v1/rpc/is_admin',{method:'POST',headers:H(),body:'{}'});const ok=r.ok&&await r.json()===true;
+ if(!ok){app.innerHTML=`<div class="max-w-sm mx-auto bg-white rounded-2xl p-6 space-y-3"><p class="text-sm">This account is not an admin.</p><button onclick="out()" class="text-xs underline">Sign out</button></div>`;return}
+ const [claims,orders,msgs,books]=await Promise.all([get('brand_claims?select=*&order=created_at.desc'),get('orders?select=*&order=created_at.desc&limit=100'),get('brand_messages?select=*&order=created_at.desc&limit=100'),get('bookings?select=*&order=created_at.desc&limit=100')]);
+ const dt=r=>esc(new Date(r.created_at).toLocaleString());
+ app.innerHTML=`<div class="flex justify-between items-center"><h1 class="font-bold text-xl">Fortune 400 Admin</h1><button onclick="out()" class="text-xs underline">Sign out</button></div>`
+ +table('Brand ownership claims',[['Slot',r=>'#'+String(r.brand_id+1).padStart(3,'0')],['Email',r=>esc(r.user_email)],['Company',r=>esc(r.company)],['Status',r=>esc(r.status)],['',r=>r.status==='approved'?`<button class="underline" onclick="setClaim('${esc(r.id)}','rejected')">Revoke</button>`:`<button class="px-2 py-1 bg-emerald-600 text-white rounded" onclick="setClaim('${esc(r.id)}','approved')">Approve</button> <button class="underline" onclick="setClaim('${esc(r.id)}','rejected')">Reject</button>`]],claims)
+ +table('Orders',[['When',dt],['Total',r=>'₹'+Number(r.total).toLocaleString('en-IN')],['Status',r=>esc(r.status)],['Payment ID',r=>esc(r.razorpay_payment_id||'')],['Points',r=>esc(r.points)],['Items',r=>esc((r.items||[]).map(i=>i.brand+': '+i.item).join('; '))]],orders)
+ +table('Messages',[['When',dt],['Slot',r=>'#'+String(r.brand_id+1).padStart(3,'0')],['From',r=>esc(r.sender)],['Message',r=>esc(r.body)]],msgs)
+ +table('Bookings',[['When',dt],['Brand',r=>esc(r.brand_label)],['Date',r=>esc(r.booking_date)],['Time/Type',r=>esc(r.booking_time||r.booking_type)]],books);
+}
+load();
+</script></body></html>
